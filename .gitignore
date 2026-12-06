@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build
+.next/
+dist/
+build/
+.turbo/
+.expo/
+out/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# claude code (cá nhân)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+.vercel/

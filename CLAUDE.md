@@ -1,0 +1,53 @@
+# CLAUDE.md — portfolio_Goniper
+
+Portfolio dạng game: nhân vật khám phá hòn đảo 3D, mỗi khu vực là một phần CV. Đồng thời là sản phẩm chứng minh Fullstack · Mobile · AI, chạy hoàn toàn trên gói miễn phí.
+Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi hoàn thành một mục).
+
+## Giao tiếp
+- Trả lời người dùng bằng **tiếng Việt**. Code, tên biến, commit message bằng **tiếng Anh**.
+- Trước khi làm một giai đoạn mới trong `PLAN.md`, tóm tắt ngắn các bước sẽ làm.
+
+## Quản lý công việc (epic → story)
+- Tài liệu: `docs/architecture.md` (kiến trúc), `docs/BACKLOG.md`, `docs/epics/E0x-*.md`, `docs/stories/E0x/E0x-Syy-*.md`. Quy trình chi tiết: `docs/README.md`.
+- Khi làm một story: đọc story + epic của nó, kiểm tra `depends_on` đã `done`, chỉ làm trong phạm vi tiêu chí chấp nhận. Việc phát sinh → đề xuất story mới theo `docs/templates/story.md`.
+- Bắt đầu: `status: in-progress` + 🟨 trong bảng epic. Xong: `status: done` + ✅ trong bảng epic, và đánh dấu mục tương ứng trong `PLAN.md` khi cả giai đoạn xong.
+- Commit message kèm ID story, vd. `feat(web): quick view projects (E01-S09)`.
+- Thay đổi kiến trúc quan trọng → thêm dòng vào bảng ADR trong `docs/architecture.md`.
+
+## Kiến trúc
+- Monorepo pnpm workspace + Turborepo.
+  - `apps/web` — Next.js (App Router): thế giới 3D `/world`, Quick View, `/admin` (CMS), `/api` (serverless).
+  - `apps/mobile` — Expo + Expo Router.
+  - `packages/shared` — Zod schema, types, i18n, seed data (nguồn dữ liệu duy nhất).
+  - `packages/ai` — RAG, prompt, tools cho NPC.
+  - `supabase/` — migrations, RLS policies.
+- Backend: Supabase (Postgres + pgvector + Auth + Storage + Realtime), Upstash Redis, LLM Gemini → Groq fallback.
+
+## Lệnh thường dùng
+(Cập nhật khi các script được tạo.)
+- `pnpm install` — cài dependencies
+- `pnpm dev` — chạy tất cả app ở chế độ dev
+- `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build`
+- `pnpm --filter web dev` — chỉ chạy web
+
+## Quy tắc bắt buộc
+1. **Chi phí 0 đồng:** không thêm dịch vụ trả phí hay server chạy liên tục. Backend là serverless (Route Handlers / Server Actions).
+2. **Một nguồn dữ liệu:** nội dung CV không hard-code trong component. Luôn đi qua schema trong `packages/shared`.
+3. **Recruiter-first:** Quick View và nút Tải CV phải luôn hoạt động; không để Quick View import Three.js.
+4. **Bảo mật:** không bao giờ commit hay đọc `.env*`; khóa API chỉ dùng phía server; mọi bảng Supabase bật RLS.
+5. **AI:** mọi endpoint AI phải có rate limit + fallback; không gọi LLM từ client.
+6. **3D:** model `.glb` phải nén (Draco/meshopt); giữ tải lần đầu ≤ 5 MB; tôn trọng `prefers-reduced-motion`.
+7. **Tài sản:** chỉ dùng asset có giấy phép rõ ràng (CC0/MIT), ghi nguồn vào `CREDITS.md`. Không sao chép nhân vật/bản đồ của game có sẵn hay code của template portfolio khác.
+8. TypeScript strict, không dùng `any` nếu tránh được. Validate input bằng Zod ở mọi ranh giới (API, form).
+
+## Hoàn thành một tác vụ
+Trước khi báo xong: chạy `pnpm lint && pnpm typecheck && pnpm test` (và `pnpm build` nếu sửa cấu hình/route). Báo rõ lệnh nào đã chạy và kết quả.
+
+## Git
+- **Không bao giờ commit hay push thẳng lên `main` hoặc `develop`.**
+- Luồng nhánh: `feat/<ten-viec>` (tách từ `develop`) → push nhánh feat → merge vào `develop` → `develop` merge vào `main`.
+  - Tên nhánh: `feat/` + tên việc dạng chữ thường, không dấu, nối bằng `-`, vd. `feat/quick-view-projects`.
+  - Merge dùng `--no-ff` để giữ lịch sử từng tính năng.
+  - Merge `develop` → `main` chỉ khi người dùng xác nhận (đây là bản phát hành, Vercel deploy production từ `main`).
+- Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`; kèm ID story nếu có.
+- Chỉ commit/push khi người dùng yêu cầu. Remote dùng SSH.

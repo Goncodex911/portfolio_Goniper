@@ -24,11 +24,16 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 - Backend: Supabase (Postgres + pgvector + Auth + Storage + Realtime), Upstash Redis, LLM Gemini → Groq fallback.
 
 ## Lệnh thường dùng
-(Cập nhật khi các script được tạo.)
-- `pnpm install` — cài dependencies
-- `pnpm dev` — chạy tất cả app ở chế độ dev
-- `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build`
-- `pnpm --filter web dev` — chỉ chạy web
+- `pnpm install` — cài dependencies (pnpm 10, ghim trong `packageManager`)
+- `pnpm dev` — chạy tất cả app ở chế độ dev (Turborepo)
+- `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` — chạy qua `turbo run` cho mọi package có script tương ứng
+- `pnpm format` · `pnpm format:check` — Prettier (bỏ qua `*.md`, `.claude/`, lockfile)
+- `pnpm --filter web dev` — chỉ chạy web (sau E01-S02)
+
+## Cấu hình dùng chung (`packages/config`)
+- TypeScript: package mới `extends: "@portfolio/config/tsconfig/base.json"` (strict, `noUncheckedIndexedAccess`).
+- ESLint (flat config): `eslint.config.js` của package chỉ cần `export { default } from "@portfolio/config/eslint";`.
+- TypeScript ghim `~6.0` vì typescript-eslint chưa hỗ trợ TS 7.
 
 ## Quy tắc bắt buộc
 1. **Chi phí 0 đồng:** không thêm dịch vụ trả phí hay server chạy liên tục. Backend là serverless (Route Handlers / Server Actions).

@@ -5,77 +5,9 @@
 
 ---
 
-## Phần A — Thông tin nội dung CV (điền vào)
+## Phần A — Thông tin nội dung CV
 
-Sau khi điền, gửi cho Claude kèm lệnh `/add-content` để nhập vào dữ liệu. Viết tiếng Việt hoặc tiếng Anh đều được, Claude sẽ dịch bản còn lại để bạn duyệt.
-
-### A1. Thông tin cá nhân
-| Trường | Giá trị | Công khai trên web? |
-|---|---|---|
-| Họ tên đầy đủ | | ✅ |
-| Biệt danh hiển thị | Gon | ✅ |
-| Năm sinh / tuổi | | ☐ |
-| Số điện thoại | *(chỉ ghi trong CV PDF)* | ☐ |
-| Email liên hệ | | ✅ |
-| GitHub | https://github.com/Goncodex911 | ✅ |
-| LinkedIn | | ✅ |
-| Địa điểm | Đà Nẵng, Việt Nam | ✅ |
-| Vị trí mong muốn | Fullstack / Mobile / AI Developer | ✅ |
-| Ảnh đại diện | `assets/avatar.webp` | ✅ |
-| File CV PDF | `assets/cv-vi.pdf`, `assets/cv-en.pdf` | ✅ |
-
-### A2. About me (3–5 câu)
-```
-Tôi là ... Hiện tôi ... Tôi đam mê ... Mục tiêu của tôi là ...
-```
-
-### A3. Học vấn
-| Trường | Ngành | Thời gian | GPA / thành tích | Ghi chú |
-|---|---|---|---|---|
-| | | | | |
-
-### A4. Kinh nghiệm làm việc
-| Công ty | Vị trí | Thời gian | Công việc chính & kết quả (có số liệu) | Công nghệ |
-|---|---|---|---|---|
-| | | | | |
-
-### A5. Dự án (chọn 4–6, phủ cả 3 hướng)
-Sao chép khối này cho mỗi dự án:
-```
-Tên dự án:
-Vùng trên bản đồ: fullstack | mobile | ai
-Thời gian:            Quy mô nhóm / vai trò của tôi:
-Bài toán:
-Giải pháp & công nghệ:
-Kết quả (số liệu: người dùng, hiệu năng, điểm…):
-GitHub:               Demo:
-Ảnh / video: assets/projects/<ten-du-an>/
-```
-Ứng viên: `ApartmentSaleDN`, `PickMe3DPlatform`, `ProjectManagement`, `WorkingSpace`, `FPT_Student`, …
-
-### A6. Kỹ năng
-| Nhóm | Kỹ năng (mức 1–5) |
-|---|---|
-| Fullstack | |
-| Mobile | |
-| AI | |
-| Tools / DevOps | |
-| Kỹ năng mềm | |
-
-### A7. Ngoại ngữ
-| Ngôn ngữ | Trình độ | Chứng chỉ / điểm |
-|---|---|---|
-| | | |
-
-### A8. Chứng chỉ
-| Tên | Tổ chức cấp | Ngày | Link xác minh |
-|---|---|---|---|
-| | | | |
-
-### A9. Giải thưởng
-| Tên giải | Đơn vị tổ chức | Năm | Mô tả ngắn |
-|---|---|---|---|
-| | | | |
+Điền vào form riêng tư **`private/CV_FORM.md`** (thư mục `private/` không bị đưa lên GitHub), rồi gửi Claude: `/add-content Đã điền xong @private/CV_FORM.md`.
 
 ---
 
@@ -85,9 +17,9 @@ GitHub:               Demo:
 |---|---|---|---|---|---|
 | 1 | GitHub | Mã nguồn, CI/CD (Actions), phát hành APK | 0 | https://github.com | ✅ |
 | 2 | Vercel (Hobby) | Host web + API serverless | 1 | https://vercel.com | ☐ |
-| 3 | Supabase (Free) | Postgres, pgvector, Auth, Storage, Realtime | 2 | https://supabase.com | ☐ |
-| 4 | Upstash Redis | Rate limit, cache | 2 | https://upstash.com | ☐ |
-| 5 | Resend | Gửi email từ form liên hệ | 2 | https://resend.com | ☐ |
+| 3 | Supabase (Free) | Postgres, pgvector, Auth, Storage, Realtime | 2 | https://supabase.com | ✅ |
+| 4 | Upstash Redis | Rate limit, cache | 2 | https://upstash.com | ✅ |
+| 5 | Resend | Gửi email từ form liên hệ | 2 | https://resend.com | ✅ |
 | 6 | Google AI Studio | Gemini API (LLM chính + embedding) | 5 | https://aistudio.google.com | ☐ |
 | 7 | Groq | LLM dự phòng | 5 | https://console.groq.com | ☐ |
 | 8 | Expo | Build app mobile (EAS) | 6 | https://expo.dev | ☐ |

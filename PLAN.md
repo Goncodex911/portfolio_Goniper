@@ -266,9 +266,12 @@ flowchart LR
 
 ---
 
-## 6. Quyết định cần chốt
+## 6. Quyết định đã chốt (08/12/2026)
 
-1. **Ngôn ngữ mặc định** của trang: VI hay EN? (đề xuất: EN mặc định, có nút đổi VI)
-2. **Phong cách hình ảnh** thế giới: low-poly sáng màu / pixel-voxel / fantasy tối?
-3. **Danh sách 4–6 dự án** đưa vào và mỗi dự án thuộc vùng nào (Fullstack / Mobile / AI).
-4. **Thông tin cá nhân công khai:** có hiển thị SĐT và tuổi trên web công khai không? (đề xuất: SĐT chỉ hiện trong CV PDF hoặc sau khi bấm "Hiện số" để tránh spam)
+| # | Quyết định | Lựa chọn |
+|---|---|---|
+| 1 | Ngôn ngữ mặc định | **EN** (có nút đổi sang VI) |
+| 2 | Phong cách thế giới 3D | **Low-poly sáng màu** |
+| 3 | Dự án đưa lên web | **4 dự án:** PickMe3D (ai) · ApartmentDN (fullstack) · FPT Student (mobile) · JobLink (fullstack) |
+| 4 | Hiện SĐT trên web | **Không** — SĐT chỉ có trong CV PDF |
+| 5 | Hiện tuổi / năm sinh | **Không** |

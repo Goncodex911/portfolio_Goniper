@@ -26,11 +26,11 @@ Có đủ nội dung CV, môi trường và tài khoản cần thiết trước 
 ## Stories
 | Trạng thái | ID | Story | Ưu tiên | Ước lượng | Phụ thuộc |
 |---|---|---|---|---|---|
-| ⬜ | E00-S01 | [Thu thập nội dung CV](../stories/E00/E00-S01-thu-thap-noi-dung-cv.md) | Must | M | — |
+| ✅ | E00-S01 | [Thu thập nội dung CV](../stories/E00/E00-S01-thu-thap-noi-dung-cv.md) | Must | M | — |
 | ✅ | E00-S02 | [Cấu hình Git SSH & kết nối repo](../stories/E00/E00-S02-git-ssh-ket-noi-repo.md) | Must | S | — |
 | ⬜ | E00-S03 | [Đăng ký tài khoản dịch vụ miễn phí](../stories/E00/E00-S03-tai-khoan-dich-vu.md) | Must | S | — |
 | ⬜ | E00-S04 | [Phác thảo bản đồ đảo & phong cách hình ảnh](../stories/E00/E00-S04-phac-thao-ban-do.md) | Should | M | — |
-| ⬜ | E00-S05 | [Chốt các quyết định mở](../stories/E00/E00-S05-chot-quyet-dinh.md) | Must | S | 1 |
+| ✅ | E00-S05 | [Chốt các quyết định mở](../stories/E00/E00-S05-chot-quyet-dinh.md) | Must | S | 1 |
 
 Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 

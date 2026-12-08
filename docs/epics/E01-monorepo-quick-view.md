@@ -2,7 +2,7 @@
 id: E01
 title: "Monorepo & MVP Quick View"
 phase: 1
-status: todo # todo | in-progress | done
+status: in-progress # todo | in-progress | done
 ---
 
 # E01 · Monorepo & MVP Quick View
@@ -27,7 +27,7 @@ Có trang portfolio 2D đầy đủ 9 mục, deploy trên Vercel, dùng được
 ## Stories
 | Trạng thái | ID | Story | Ưu tiên | Ước lượng | Phụ thuộc |
 |---|---|---|---|---|---|
-| ⬜ | E01-S01 | [Khởi tạo monorepo pnpm + Turborepo](../stories/E01/E01-S01-khoi-tao-monorepo.md) | Must | M | E00-S02 |
+| ✅ | E01-S01 | [Khởi tạo monorepo pnpm + Turborepo](../stories/E01/E01-S01-khoi-tao-monorepo.md) | Must | M | E00-S02 |
 | ⬜ | E01-S02 | [Khởi tạo apps/web: Next.js + Tailwind + shadcn/ui](../stories/E01/E01-S02-khoi-tao-web-shadcn.md) | Must | M | E01-S01 |
 | ⬜ | E01-S03 | [Zod schema cho nội dung CV](../stories/E01/E01-S03-zod-schema-noi-dung.md) | Must | M | E01-S01 |
 | ⬜ | E01-S04 | [Nhập seed data VI/EN](../stories/E01/E01-S04-seed-data.md) | Must | M | E01-S03, E00-S01 |

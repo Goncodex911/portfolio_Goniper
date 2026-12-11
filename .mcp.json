@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "node",
+      "args": ["apps/web/node_modules/shadcn/dist/index.js", "mcp", "--cwd", "apps/web"]
+    }
+  }
+}

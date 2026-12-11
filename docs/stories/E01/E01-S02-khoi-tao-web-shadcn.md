@@ -2,7 +2,7 @@
 id: E01-S02
 epic: E01
 title: "Khởi tạo apps/web: Next.js + Tailwind + shadcn/ui"
-status: todo # todo | in-progress | done
+status: done # todo | in-progress | done
 priority: must
 estimate: M # S ≈ ≤ nửa ngày · M ≈ 1–2 ngày · L ≈ 3–5 ngày
 depends_on: [E01-S01]
@@ -15,17 +15,17 @@ depends_on: [E01-S01]
 **Là** lập trình viên (Gon), **tôi muốn** ứng dụng web Next.js có sẵn bộ component, **để** xây giao diện nhanh và nhất quán.
 
 ## Tiêu chí chấp nhận
-- [ ] Next.js App Router + TypeScript trong `apps/web`
-- [ ] Tailwind CSS cấu hình xong
-- [ ] `pnpm dlx shadcn@latest init` + thêm button, card, dialog, tabs, badge
-- [ ] Cấu hình shadcn MCP cho Claude Code
-- [ ] `pnpm --filter web dev` chạy được
+- [x] Next.js App Router + TypeScript trong `apps/web`
+- [x] Tailwind CSS cấu hình xong
+- [x] `pnpm dlx shadcn@latest init` + thêm button, card, dialog, tabs, badge
+- [x] Cấu hình shadcn MCP cho Claude Code
+- [x] `pnpm --filter web dev` chạy được
 
 ## Ghi chú kỹ thuật
 - Thư mục `apps/web` hiện chỉ có `.gitkeep`, xoá trước khi init nếu tool yêu cầu thư mục trống
 
 ## Định nghĩa hoàn thành
-- [ ] Đạt toàn bộ tiêu chí chấp nhận
-- [ ] `/verify` pass (lint, typecheck, test, build)
-- [ ] Có test cho logic mới không tầm thường
-- [ ] Đánh dấu ✅ story trong [E01-monorepo-quick-view.md](../../epics/E01-monorepo-quick-view.md)
+- [x] Đạt toàn bộ tiêu chí chấp nhận
+- [x] `/verify` pass (lint, typecheck, test, build)
+- [x] Có test cho logic mới không tầm thường
+- [x] Đánh dấu ✅ story trong [E01-monorepo-quick-view.md](../../epics/E01-monorepo-quick-view.md)

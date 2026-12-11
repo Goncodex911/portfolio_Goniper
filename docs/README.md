@@ -17,6 +17,8 @@
 - **Ước lượng:** `S` ≤ nửa ngày · `M` 1–2 ngày · `L` 3–5 ngày. Story lớn hơn `L` → tách nhỏ.
 - **Phụ thuộc:** `depends_on` liệt kê story phải xong trước.
 
+> **Bắt buộc:** story → `bmad create story` (chia thành task trong [`tasks/`](../tasks/INDEX.md)) → `bmad dev` từng task (bật ponytail) → `ponytail-review` → hỏi commit. Chi tiết: mục "Quy trình làm story" trong `CLAUDE.md`.
+
 ## Quy trình làm một story
 
 1. Chọn story `todo` có mọi `depends_on` đã `done`, ưu tiên `must`.

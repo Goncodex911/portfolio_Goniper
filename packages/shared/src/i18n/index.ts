@@ -1,6 +1,6 @@
-import { locales, type Locale } from "../schema";
-
-export { locales, type Locale };
+// No zod here: this module is imported by client components and the proxy.
+export const locales = ["en", "vi"] as const;
+export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 
@@ -11,6 +11,12 @@ export const isLocale = (value: string): value is Locale =>
 export const pickLocale = (cookie: string | undefined, acceptLanguage: string | null): Locale => {
   if (cookie && isLocale(cookie)) return cookie;
   return /^\s*vi\b/i.test(acceptLanguage ?? "") ? "vi" : defaultLocale;
+};
+
+/** "/en/quick?x=1" → "/vi/quick?x=1"; a path without a locale prefix gets one. */
+export const swapLocale = (path: string, locale: Locale): string => {
+  const [, first = "", rest = ""] = /^\/([^/?#]*)(.*)$/.exec(path) ?? [];
+  return `/${locale}${isLocale(first) ? rest : path.replace(/^\/$/, "")}`;
 };
 
 // UI strings only; CV content is already bilingual in the seed data.

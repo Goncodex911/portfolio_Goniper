@@ -1,6 +1,6 @@
 # STORY-E01-S05-2: Định tuyến theo ngôn ngữ `/en`, `/vi`
 
-> Story gốc: [E01-S05 · Đa ngôn ngữ VI/EN](../docs/stories/E01/E01-S05-i18n.md) · Trạng thái: todo
+> Story gốc: [E01-S05 · Đa ngôn ngữ VI/EN](../docs/stories/E01/E01-S05-i18n.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -26,8 +26,8 @@
 - **Ngoài phạm vi:** nút đổi ngôn ngữ (task 3), nội dung Quick View
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Unit test hàm chọn ngôn ngữ (cookie hợp lệ / không hợp lệ, Accept-Language vi / khác, mặc định)
-- [ ] Kiểm tra tay bằng dev server: `/` → `/en`; `Accept-Language: vi` → `/vi`; `/fr` → 404
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] Unit test hàm chọn ngôn ngữ (cookie hợp lệ / không hợp lệ, Accept-Language vi / khác, mặc định)
+- [x] Kiểm tra tay bằng dev server: `/` → `/en`; `Accept-Language: vi` → `/vi`; `/fr` → 404
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`

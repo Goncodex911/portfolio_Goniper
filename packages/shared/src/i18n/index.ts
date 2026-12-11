@@ -1,9 +1,17 @@
 import { locales, type Locale } from "../schema";
 
+export { locales, type Locale };
+
 export const defaultLocale: Locale = "en";
 
 export const isLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
+
+/** First-visit locale: valid cookie → Accept-Language starting with "vi" → default. */
+export const pickLocale = (cookie: string | undefined, acceptLanguage: string | null): Locale => {
+  if (cookie && isLocale(cookie)) return cookie;
+  return /^\s*vi\b/i.test(acceptLanguage ?? "") ? "vi" : defaultLocale;
+};
 
 // UI strings only; CV content is already bilingual in the seed data.
 const en = {

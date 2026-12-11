@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultLocale, getDictionary, isLocale } from ".";
+import { defaultLocale, getDictionary, isLocale, pickLocale } from ".";
 
 /** "a.b.c" → string value, for every leaf of a nested dictionary. */
 const leaves = (obj: object, prefix = ""): Record<string, unknown> =>
@@ -19,6 +19,16 @@ describe("i18n", () => {
     expect(isLocale("en")).toBe(true);
     expect(isLocale("vi")).toBe(true);
     for (const bad of ["fr", "EN", "", "en-US"]) expect(isLocale(bad)).toBe(false);
+  });
+
+  it("picks the first-visit locale: cookie, then Accept-Language, then default", () => {
+    expect(pickLocale("vi", "en-US,en;q=0.9")).toBe("vi");
+    expect(pickLocale("en", "vi-VN,vi;q=0.9")).toBe("en");
+    expect(pickLocale("fr", "vi-VN,vi;q=0.9")).toBe("vi"); // invalid cookie is ignored
+    expect(pickLocale(undefined, "vi")).toBe("vi");
+    expect(pickLocale(undefined, "en-US,vi;q=0.9")).toBe("en");
+    expect(pickLocale(undefined, "video/x")).toBe("en"); // "vi" must be a whole tag
+    expect(pickLocale(undefined, null)).toBe("en");
   });
 
   it("returns the dictionary of the requested locale", () => {

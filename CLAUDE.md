@@ -7,7 +7,13 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 - Trả lời người dùng bằng **tiếng Việt**. Code, tên biến, commit message bằng **tiếng Anh**.
 - Trước khi làm một giai đoạn mới trong `PLAN.md`, tóm tắt ngắn các bước sẽ làm.
 
-## Quản lý công việc (epic → story)
+## Quy trình làm story (BẮT BUỘC — người dùng đặt 11/12/2026)
+1. Story trong `docs/stories` chưa phân rã → **`bmad create story`** (skill `bmad-create-story`) chia thành task trong `tasks/STORY-E0x-Syy-<n>-*.md`, ghi vào `tasks/INDEX.md`, cho người dùng duyệt.
+2. Lập trình từng task bằng **`bmad dev`** (skill `bmad-dev`).
+3. Khi code luôn bật **ponytail** (`ponytail:ponytail`, mức `full` mặc định).
+4. Xong mỗi task → review bằng **`ponytail:ponytail-review`**, sửa phát hiện, rồi mới báo xong và hỏi commit.
+
+## Quản lý công việc (epic → story → task)
 - Tài liệu: `docs/architecture.md` (kiến trúc), `docs/BACKLOG.md`, `docs/epics/E0x-*.md`, `docs/stories/E0x/E0x-Syy-*.md`. Quy trình chi tiết: `docs/README.md`.
 - Khi làm một story: đọc story + epic của nó, kiểm tra `depends_on` đã `done`, chỉ làm trong phạm vi tiêu chí chấp nhận. Việc phát sinh → đề xuất story mới theo `docs/templates/story.md`.
 - Bắt đầu: `status: in-progress` + 🟨 trong bảng epic. Xong: `status: done` + ✅ trong bảng epic, và đánh dấu mục tương ứng trong `PLAN.md` khi cả giai đoạn xong.
@@ -28,7 +34,9 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 - `pnpm dev` — chạy tất cả app ở chế độ dev (Turborepo)
 - `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` — chạy qua `turbo run` cho mọi package có script tương ứng
 - `pnpm format` · `pnpm format:check` — Prettier (bỏ qua `*.md`, `.claude/`, lockfile)
-- `pnpm --filter web dev` — chỉ chạy web (sau E01-S02)
+- `pnpm --filter web dev` — chỉ chạy web (http://localhost:3000)
+- Thêm component shadcn: `cd apps/web && pnpm dlx shadcn@latest add <ten>` (MCP `shadcn` trong `.mcp.json` trỏ vào `apps/web`)
+- Next.js 16 có thay đổi lớn: đọc `apps/web/AGENTS.md` và docs trong `apps/web/node_modules/next/dist/docs/` trước khi viết code Next.
 
 ## Cấu hình dùng chung (`packages/config`)
 - TypeScript: package mới `extends: "@portfolio/config/tsconfig/base.json"` (strict, `noUncheckedIndexedAccess`).

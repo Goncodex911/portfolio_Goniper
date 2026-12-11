@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultLocale, getDictionary, isLocale, pickLocale } from ".";
+import { defaultLocale, getDictionary, isLocale, pickLocale, swapLocale } from ".";
 
 /** "a.b.c" → string value, for every leaf of a nested dictionary. */
 const leaves = (obj: object, prefix = ""): Record<string, unknown> =>
@@ -29,6 +29,15 @@ describe("i18n", () => {
     expect(pickLocale(undefined, "en-US,vi;q=0.9")).toBe("en");
     expect(pickLocale(undefined, "video/x")).toBe("en"); // "vi" must be a whole tag
     expect(pickLocale(undefined, null)).toBe("en");
+  });
+
+  it("swaps the locale prefix and keeps the rest of the path", () => {
+    expect(swapLocale("/en", "vi")).toBe("/vi");
+    expect(swapLocale("/en/quick", "vi")).toBe("/vi/quick");
+    expect(swapLocale("/vi/quick?tab=projects#top", "en")).toBe("/en/quick?tab=projects#top");
+    expect(swapLocale("/en?ref=x", "vi")).toBe("/vi?ref=x");
+    expect(swapLocale("/english/x", "vi")).toBe("/vi/english/x"); // only a whole segment counts
+    expect(swapLocale("/", "vi")).toBe("/vi");
   });
 
   it("returns the dictionary of the requested locale", () => {

@@ -1,7 +1,7 @@
 import { z } from "zod";
+import { locales, type Locale } from "../i18n";
 
-export const locales = ["en", "vi"] as const;
-export type Locale = (typeof locales)[number];
+export { locales, type Locale };
 
 /** Text shown on the site, written in every supported locale. */
 export const localized = z.object({ en: z.string().min(1), vi: z.string().min(1) });

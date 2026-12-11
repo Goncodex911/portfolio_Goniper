@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { isLocale, locales } from "@portfolio/shared/i18n";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -28,7 +29,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <div className="fixed top-4 right-4 z-50">
+          <LanguageSwitcher lang={lang} />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

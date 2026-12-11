@@ -1,6 +1,6 @@
 # STORY-E01-S05-3: Nút đổi ngôn ngữ, nhớ lựa chọn
 
-> Story gốc: [E01-S05 · Đa ngôn ngữ VI/EN](../docs/stories/E01/E01-S05-i18n.md) · Trạng thái: todo
+> Story gốc: [E01-S05 · Đa ngôn ngữ VI/EN](../docs/stories/E01/E01-S05-i18n.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -23,8 +23,8 @@
 - **Ngoài phạm vi:** header/thanh điều hướng đầy đủ (làm cùng Quick View), dark mode (S11)
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Unit test hàm đổi tiền tố (`/en` → `/vi`, `/en/quick` → `/vi/quick`, giữ query nếu có)
-- [ ] Kiểm tra tay: bấm đổi ngôn ngữ, tải lại `/` vẫn đúng ngôn ngữ; điều hướng bằng bàn phím
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] Unit test hàm đổi tiền tố (`/en` → `/vi`, `/en/quick` → `/vi/quick`, giữ query nếu có)
+- [ ] Kiểm tra tay (chờ người dùng thử trên trình duyệt): bấm đổi ngôn ngữ, tải lại `/` vẫn đúng ngôn ngữ; điều hướng bằng bàn phím
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`

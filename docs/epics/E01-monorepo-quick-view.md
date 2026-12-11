@@ -29,8 +29,8 @@ Có trang portfolio 2D đầy đủ 9 mục, deploy trên Vercel, dùng được
 |---|---|---|---|---|---|
 | ✅ | E01-S01 | [Khởi tạo monorepo pnpm + Turborepo](../stories/E01/E01-S01-khoi-tao-monorepo.md) | Must | M | E00-S02 |
 | ✅ | E01-S02 | [Khởi tạo apps/web: Next.js + Tailwind + shadcn/ui](../stories/E01/E01-S02-khoi-tao-web-shadcn.md) | Must | M | E01-S01 |
-| ⬜ | E01-S03 | [Zod schema cho nội dung CV](../stories/E01/E01-S03-zod-schema-noi-dung.md) | Must | M | E01-S01 |
-| ⬜ | E01-S04 | [Nhập seed data VI/EN](../stories/E01/E01-S04-seed-data.md) | Must | M | E01-S03, E00-S01 |
+| ✅ | E01-S03 | [Zod schema cho nội dung CV](../stories/E01/E01-S03-zod-schema-noi-dung.md) | Must | M | E01-S01 |
+| 🟨 | E01-S04 | [Nhập seed data VI/EN](../stories/E01/E01-S04-seed-data.md) | Must | M | E01-S03, E00-S01 |
 | ⬜ | E01-S05 | [Đa ngôn ngữ VI/EN](../stories/E01/E01-S05-i18n.md) | Must | S | E01-S02 |
 | ⬜ | E01-S06 | [Màn hình chọn chế độ](../stories/E01/E01-S06-man-hinh-chon-che-do.md) | Must | S | E01-S02 |
 | ⬜ | E01-S07 | [Quick View: Hồ sơ & About me](../stories/E01/E01-S07-qv-ho-so-about.md) | Must | S | E01-S04 |

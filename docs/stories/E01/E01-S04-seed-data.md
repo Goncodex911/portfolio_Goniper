@@ -2,7 +2,7 @@
 id: E01-S04
 epic: E01
 title: "Nhập seed data VI/EN"
-status: todo # todo | in-progress | done
+status: in-progress # todo | in-progress | done
 priority: must
 estimate: M # S ≈ ≤ nửa ngày · M ≈ 1–2 ngày · L ≈ 3–5 ngày
 depends_on: [E01-S03, E00-S01]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byNewest, formatPeriod } from ".";
+import { byNewest, filterByZone, formatPeriod } from ".";
 
 describe("byNewest", () => {
   it("puts ongoing first, then latest end, then latest start", () => {
@@ -33,5 +33,25 @@ describe("formatPeriod", () => {
 
   it("does not shift months by time zone", () => {
     expect(formatPeriod({ start: "2025-01", end: "2025-12" }, "en")).toBe("Jan 2025 – Dec 2025");
+  });
+});
+
+describe("filterByZone", () => {
+  const items = [
+    { id: "a", zone: "ai" as const },
+    { id: "f1", zone: "fullstack" as const },
+    { id: "f2", zone: "fullstack" as const },
+  ];
+
+  it("returns everything for 'all', in the original order", () => {
+    expect(filterByZone(items, "all").map((i) => i.id)).toEqual(["a", "f1", "f2"]);
+  });
+
+  it("keeps only the chosen zone", () => {
+    expect(filterByZone(items, "fullstack").map((i) => i.id)).toEqual(["f1", "f2"]);
+  });
+
+  it("returns an empty list when no item matches", () => {
+    expect(filterByZone(items, "mobile")).toEqual([]);
   });
 });

@@ -1,4 +1,5 @@
 import { getDictionary, type Locale } from "../i18n";
+import type { Zone } from "../schema";
 
 type Period = { start: string; end: string | null };
 
@@ -24,3 +25,9 @@ const formatMonth = (ym: string, locale: Locale): string => {
 /** "Nov 2025 – Jun 2026"; an ongoing period ends with "Present"/"Hiện tại". */
 export const formatPeriod = ({ start, end }: Period, locale: Locale): string =>
   `${formatMonth(start, locale)} – ${end ? formatMonth(end, locale) : getDictionary(locale).time.present}`;
+
+/** Keeps the original order; "all" returns every item. */
+export const filterByZone = <T extends { zone: Zone }>(
+  items: readonly T[],
+  zone: Zone | "all",
+): T[] => items.filter((item) => zone === "all" || item.zone === zone);

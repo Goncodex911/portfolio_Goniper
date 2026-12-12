@@ -40,7 +40,20 @@ const en = {
     awards: "Awards",
     contact: "Contact",
   },
-  actions: { downloadCv: "Download CV", back: "Back", newTab: "(opens in a new tab)" },
+  actions: {
+    downloadCv: "Download CV",
+    back: "Back",
+    newTab: "(opens in a new tab)",
+    sourceCode: "Source code",
+    liveDemo: "Live demo",
+  },
+  zones: {
+    label: "Filter projects by area",
+    all: "All",
+    fullstack: "Fullstack",
+    mobile: "Mobile",
+    ai: "AI",
+  },
   time: { present: "Present" },
   experienceType: {
     internship: "Internship",
@@ -73,7 +86,20 @@ const vi: Dictionary = {
     awards: "Giải thưởng",
     contact: "Liên hệ",
   },
-  actions: { downloadCv: "Tải CV", back: "Quay lại", newTab: "(mở trong tab mới)" },
+  actions: {
+    downloadCv: "Tải CV",
+    back: "Quay lại",
+    newTab: "(mở trong tab mới)",
+    sourceCode: "Mã nguồn",
+    liveDemo: "Bản demo",
+  },
+  zones: {
+    label: "Lọc dự án theo lĩnh vực",
+    all: "Tất cả",
+    fullstack: "Fullstack",
+    mobile: "Mobile",
+    ai: "AI",
+  },
   time: { present: "Hiện tại" },
   experienceType: {
     internship: "Thực tập",

@@ -8,3 +8,4 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E01-S05-1 · Từ điển chuỗi giao diện EN/VI](STORY-E01-S05-1-SHARED-UI-DICTIONARIES.md) | [E01-S05](../docs/stories/E01/E01-S05-i18n.md) |
 | ✅ | [STORY-E01-S05-2 · Định tuyến `/en`, `/vi`](STORY-E01-S05-2-LOCALE-ROUTING.md) | [E01-S05](../docs/stories/E01/E01-S05-i18n.md) |
 | ✅ | [STORY-E01-S05-3 · Nút đổi ngôn ngữ, nhớ lựa chọn](STORY-E01-S05-3-LANGUAGE-SWITCHER.md) | [E01-S05](../docs/stories/E01/E01-S05-i18n.md) |
+| ✅ | [STORY-E01-S06-1 · Màn hình chọn chế độ](STORY-E01-S06-1-MODE-SELECT-SCREEN.md) | [E01-S06](../docs/stories/E01/E01-S06-man-hinh-chon-che-do.md) |

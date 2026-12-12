@@ -40,7 +40,7 @@ const en = {
     awards: "Awards",
     contact: "Contact",
   },
-  actions: { downloadCv: "Download CV" },
+  actions: { downloadCv: "Download CV", back: "Back" },
   time: { present: "Present" },
 };
 
@@ -67,7 +67,7 @@ const vi: Dictionary = {
     awards: "Giải thưởng",
     contact: "Liên hệ",
   },
-  actions: { downloadCv: "Tải CV" },
+  actions: { downloadCv: "Tải CV", back: "Quay lại" },
   time: { present: "Hiện tại" },
 };
 

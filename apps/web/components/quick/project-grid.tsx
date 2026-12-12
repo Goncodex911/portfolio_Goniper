@@ -2,10 +2,18 @@
 
 import Image from "next/image";
 import type { Project, Zone } from "@portfolio/shared";
-import { filterByZone } from "@portfolio/shared/format";
+import { filterByZone, formatPeriod } from "@portfolio/shared/format";
 import { getDictionary, type Locale } from "@portfolio/shared/i18n";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import {
   Card,
   CardContent,
@@ -25,12 +33,102 @@ const placeholder: Record<Zone, string> = {
   ai: "from-fuchsia-500/30 to-violet-500/30",
 };
 
-function ProjectCard({ project: p, lang }: { project: Project; lang: Locale }) {
+function ProjectLinks({ project: p, lang }: { project: Project; lang: Locale }) {
   const dict = getDictionary(lang);
   const links = [
     [dict.actions.sourceCode, p.links.github],
     [dict.actions.liveDemo, p.links.demo],
   ] as const;
+  return links.map(
+    ([label, href]) =>
+      href && (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ variant: "outline", size: "sm" })}
+        >
+          {label}
+          <span className="sr-only"> {dict.actions.newTab}</span>
+        </a>
+      ),
+  );
+}
+
+function Bullets({ items, lang }: { items: Project["highlights"]; lang: Locale }) {
+  return (
+    <ul className="list-disc space-y-1 pl-5">
+      {items.map((item) => (
+        <li key={item.en}>{item[lang]}</li>
+      ))}
+    </ul>
+  );
+}
+
+// Problem → role → solution → results; results stay hidden until real numbers exist.
+function ProjectDetails({ project: p, lang }: { project: Project; lang: Locale }) {
+  const { project: t, actions } = getDictionary(lang);
+  const kind = p.kind === "team" ? t.team : t.personal;
+  const size = p.teamSize ? ` · ${t.teamSize.replace("{n}", String(p.teamSize))}` : "";
+  const heading = "font-semibold text-foreground";
+
+  return (
+    <Dialog>
+      <DialogTrigger className={buttonVariants({ size: "sm" })}>
+        {t.viewDetails}
+        <span className="sr-only">: {p.name}</span>
+      </DialogTrigger>
+      <DialogContent
+        closeLabel={actions.close}
+        className="max-h-[85vh] overflow-y-auto sm:max-w-2xl"
+      >
+        <DialogHeader>
+          <DialogTitle className="text-xl">{p.name}</DialogTitle>
+          <DialogDescription>
+            {p.subtitle[lang]} · {formatPeriod(p, lang)}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4 text-sm">
+          <section className="space-y-1">
+            <h3 className={heading}>{t.problem}</h3>
+            <p>{p.summary[lang]}</p>
+          </section>
+          <section className="space-y-1">
+            <h3 className={heading}>{t.role}</h3>
+            <p>
+              {p.role[lang]} · {kind}
+              {size}
+            </p>
+          </section>
+          <section className="space-y-1">
+            <h3 className={heading}>{t.solution}</h3>
+            <Bullets items={p.highlights} lang={lang} />
+          </section>
+          {p.results.length > 0 && (
+            <section className="space-y-1">
+              <h3 className={heading}>{t.results}</h3>
+              <Bullets items={p.results} lang={lang} />
+            </section>
+          )}
+          <ul className="flex flex-wrap gap-1.5">
+            {p.tech.map((tech) => (
+              <li key={tech}>
+                <Badge variant="outline">{tech}</Badge>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-2">
+            <ProjectLinks project={p} lang={lang} />
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function ProjectCard({ project: p, lang }: { project: Project; lang: Locale }) {
+  const dict = getDictionary(lang);
   const cover = p.images[0];
 
   return (
@@ -69,21 +167,8 @@ function ProjectCard({ project: p, lang }: { project: Project; lang: Locale }) {
         </ul>
       </CardContent>
       <CardFooter className="flex flex-wrap gap-2">
-        {links.map(
-          ([label, href]) =>
-            href && (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                {label}
-                <span className="sr-only"> {dict.actions.newTab}</span>
-              </a>
-            ),
-        )}
+        <ProjectDetails project={p} lang={lang} />
+        <ProjectLinks project={p} lang={lang} />
       </CardFooter>
     </Card>
   );

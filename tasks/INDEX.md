@@ -12,4 +12,4 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E01-S07-1 · Quick View: Hồ sơ & About me](STORY-E01-S07-1-QV-PROFILE-ABOUT.md) | [E01-S07](../docs/stories/E01/E01-S07-qv-ho-so-about.md) |
 | ✅ | [STORY-E01-S08-1 · Quick View: Timeline Học vấn & Kinh nghiệm](STORY-E01-S08-1-QV-EDUCATION-EXPERIENCE.md) | [E01-S08](../docs/stories/E01/E01-S08-qv-hoc-van-kinh-nghiem.md) |
 | ✅ | [STORY-E01-S09-1 · Quick View: Card dự án & bộ lọc theo vùng](STORY-E01-S09-1-QV-PROJECT-CARDS-FILTER.md) | [E01-S09](../docs/stories/E01/E01-S09-qv-du-an.md) |
-| ⬜ | [STORY-E01-S09-2 · Quick View: Dialog chi tiết dự án](STORY-E01-S09-2-QV-PROJECT-DIALOG.md) | [E01-S09](../docs/stories/E01/E01-S09-qv-du-an.md) |
+| ✅ | [STORY-E01-S09-2 · Quick View: Dialog chi tiết dự án](STORY-E01-S09-2-QV-PROJECT-DIALOG.md) | [E01-S09](../docs/stories/E01/E01-S09-qv-du-an.md) |

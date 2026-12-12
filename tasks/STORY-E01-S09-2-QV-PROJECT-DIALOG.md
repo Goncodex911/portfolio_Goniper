@@ -1,6 +1,6 @@
 # STORY-E01-S09-2: Quick View — Dialog chi tiết dự án
 
-> Story gốc: [E01-S09 · Quick View: Dự án](../docs/stories/E01/E01-S09-qv-du-an.md) · Trạng thái: todo
+> Story gốc: [E01-S09 · Quick View: Dự án](../docs/stories/E01/E01-S09-qv-du-an.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -24,8 +24,8 @@
 - **Ngoài phạm vi:** ảnh/gallery trong dialog, URL riêng cho từng dự án (deep link), thêm `results` vào seed
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Không có logic mới không tầm thường (dùng lại `formatPeriod`, chỉ hiển thị) → không cần unit test mới; nếu thêm hàm ghép nhãn "Nhóm N người" thì test hàm đó
-- [ ] Kiểm tra tay trên trình duyệt (chờ người dùng thử): mở/đóng bằng chuột, Enter, Esc; focus quay lại; 360px
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] Không có logic mới không tầm thường (dùng lại `formatPeriod`, chỉ hiển thị) → không cần unit test mới; nếu thêm hàm ghép nhãn "Nhóm N người" thì test hàm đó
+- [ ] Kiểm tra tay trên trình duyệt (chờ người dùng thử; nút mở dialog đã kiểm tra qua HTML): mở/đóng bằng chuột, Enter, Esc; focus quay lại; 360px
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`

@@ -42,6 +42,12 @@ const en = {
   },
   actions: { downloadCv: "Download CV", back: "Back", newTab: "(opens in a new tab)" },
   time: { present: "Present" },
+  experienceType: {
+    internship: "Internship",
+    "full-time": "Full-time",
+    "part-time": "Part-time",
+    freelance: "Freelance",
+  },
 };
 
 export type Dictionary = typeof en;
@@ -69,6 +75,12 @@ const vi: Dictionary = {
   },
   actions: { downloadCv: "Tải CV", back: "Quay lại", newTab: "(mở trong tab mới)" },
   time: { present: "Hiện tại" },
+  experienceType: {
+    internship: "Thực tập",
+    "full-time": "Toàn thời gian",
+    "part-time": "Bán thời gian",
+    freelance: "Tự do",
+  },
 };
 
 const dictionaries: Record<Locale, Dictionary> = { en, vi };

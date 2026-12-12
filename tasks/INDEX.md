@@ -10,3 +10,4 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E01-S05-3 · Nút đổi ngôn ngữ, nhớ lựa chọn](STORY-E01-S05-3-LANGUAGE-SWITCHER.md) | [E01-S05](../docs/stories/E01/E01-S05-i18n.md) |
 | ✅ | [STORY-E01-S06-1 · Màn hình chọn chế độ](STORY-E01-S06-1-MODE-SELECT-SCREEN.md) | [E01-S06](../docs/stories/E01/E01-S06-man-hinh-chon-che-do.md) |
 | ✅ | [STORY-E01-S07-1 · Quick View: Hồ sơ & About me](STORY-E01-S07-1-QV-PROFILE-ABOUT.md) | [E01-S07](../docs/stories/E01/E01-S07-qv-ho-so-about.md) |
+| ✅ | [STORY-E01-S08-1 · Quick View: Timeline Học vấn & Kinh nghiệm](STORY-E01-S08-1-QV-EDUCATION-EXPERIENCE.md) | [E01-S08](../docs/stories/E01/E01-S08-qv-hoc-van-kinh-nghiem.md) |

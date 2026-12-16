@@ -1,6 +1,6 @@
 # STORY-E01-S14-2: Deploy Vercel từ `main` + README có link
 
-> Story gốc: [E01-S14 · Deploy Vercel & kiểm tra Lighthouse](../docs/stories/E01/E01-S14-deploy-vercel.md) · Trạng thái: in-progress
+> Story gốc: [E01-S14 · Deploy Vercel & kiểm tra Lighthouse](../docs/stories/E01/E01-S14-deploy-vercel.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -25,8 +25,21 @@
 - **Ngoài phạm vi:** domain riêng, Vercel Analytics/Speed Insights, preview deploy cho `develop` (mặc định Vercel đã có), Lighthouse CI
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Kiểm tra trên URL production bằng `curl` (redirect, status, content-type PDF, sitemap domain)
-- [ ] Điểm Lighthouse production ≥ 90 × 4
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`; story E01-S14 ✅ trong epic
+- [x] Kiểm tra trên URL production bằng `curl` (redirect, status, content-type PDF, sitemap domain)
+- [x] Điểm Lighthouse production ≥ 90 × 4
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`; story E01-S14 ✅ trong epic
+
+## 6. Kết quả (16/12/2026)
+- Production: https://portfolio-goniper.vercel.app (Vercel Hobby, root `apps/web`, deploy từ `main` sau PR #7 `22cba55`).
+- `curl`: `/` → 307 `/en` (Accept-Language `vi` → `/vi`); `/en`, `/vi`, `/[lang]/quick` 200; `/en/cv.pdf`, `/vi/cv.pdf` 200 `application/pdf`, tên file đúng, `X-Vercel-Cache: HIT`; `/fr`, `/fr/cv.pdf` 404; sitemap, robots, canonical, JSON-LD, `og:image` đều dùng `https://portfolio-goniper.vercel.app`; không có `localhost`, không có số điện thoại.
+- Lighthouse 12 mobile trên production:
+
+| Trang | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| `/en` | 98 | 100 | 100 | 100 |
+| `/en/quick` | 97 | 100 | 100 | 100 |
+| `/vi/quick` | 97 | 100 | 100 | 100 |
+
+- AC5 (link trên GitHub profile): người dùng tự thêm.

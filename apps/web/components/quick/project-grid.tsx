@@ -74,9 +74,12 @@ function ProjectDetails({ project: p, lang }: { project: Project; lang: Locale }
 
   return (
     <Dialog>
-      <DialogTrigger className={buttonVariants({ size: "sm" })}>
+      {/* The label starts with the visible text, so voice control still matches it. */}
+      <DialogTrigger
+        className={buttonVariants({ size: "sm" })}
+        aria-label={`${t.viewDetails}: ${p.name}`}
+      >
         {t.viewDetails}
-        <span className="sr-only">: {p.name}</span>
       </DialogTrigger>
       <DialogContent
         closeLabel={actions.close}

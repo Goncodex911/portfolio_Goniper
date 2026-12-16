@@ -174,16 +174,16 @@ flowchart LR
 **Hoàn thành khi:** có đủ nội dung CV dạng text + ảnh, push được lên GitHub.
 
 ### Giai đoạn 1 — Monorepo + MVP Quick View (1 tuần)
-- [ ] Khởi tạo pnpm workspace + Turborepo; `apps/web` (Next.js + Tailwind), `packages/shared`, `packages/config`.
-- [ ] Cài **shadcn/ui** (`pnpm dlx shadcn@latest init`) + các component cơ bản; cấu hình **shadcn MCP** cho Claude Code.
-- [ ] Định nghĩa **schema Zod** cho: Profile, Education, Experience, Project, Skill, Language, Certificate, Award.
-- [ ] Nhập nội dung CV vào seed data (`packages/shared/src/seed/`).
-- [ ] Làm **Quick View 2D** đầy đủ 9 mục, responsive, dark/light, nút **Tải CV**.
-- [ ] Màn hình vào trang: **[🎮 Khám phá thế giới]** (tạm "Coming soon") / **[📄 Xem nhanh]**.
-- [ ] SEO: metadata, Open Graph image, JSON-LD `Person`, sitemap, favicon.
-- [ ] i18n VI/EN.
-- [ ] CI GitHub Actions: lint + typecheck + test + build.
-- [ ] Deploy Vercel.
+- [x] Khởi tạo pnpm workspace + Turborepo; `apps/web` (Next.js + Tailwind), `packages/shared`, `packages/config`.
+- [x] Cài **shadcn/ui** (`pnpm dlx shadcn@latest init`) + các component cơ bản; cấu hình **shadcn MCP** cho Claude Code.
+- [x] Định nghĩa **schema Zod** cho: Profile, Education, Experience, Project, Skill, Language, Certificate, Award.
+- [x] Nhập nội dung CV vào seed data (`packages/shared/src/seed/`).
+- [x] Làm **Quick View 2D** đầy đủ 9 mục, responsive, dark/light, nút **Tải CV**.
+- [x] Màn hình vào trang: **[🎮 Khám phá thế giới]** (tạm "Coming soon") / **[📄 Xem nhanh]**.
+- [x] SEO: metadata, Open Graph image, JSON-LD `Person`, sitemap, favicon.
+- [x] i18n VI/EN.
+- [x] CI GitHub Actions: lint + typecheck + test + build.
+- [x] Deploy Vercel.
 
 **Hoàn thành khi:** gửi link cho nhà tuyển dụng được ngay; Lighthouse ≥ 90 mọi hạng mục.
 

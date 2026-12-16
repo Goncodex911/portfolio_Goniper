@@ -1,6 +1,6 @@
 # STORY-E01-S11-2: CV PDF tạo từ `cvData` (EN/VI) + nút "Tải CV" luôn hiển thị
 
-> Story gốc: [E01-S11 · Nút tải CV & dark/light mode](../docs/stories/E01/E01-S11-tai-cv-theme.md) · Trạng thái: todo
+> Story gốc: [E01-S11 · Nút tải CV & dark/light mode](../docs/stories/E01/E01-S11-tai-cv-theme.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -25,8 +25,8 @@
 - **Ngoài phạm vi:** ảnh đại diện trong PDF, nhiều mẫu CV, chỉnh nội dung CV, sửa lỗi Turborepo env `VERCEL_PROJECT_PRODUCTION_URL` (S14)
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Test: không có số điện thoại/ngày sinh trong text PDF; E2E tải `/en/cv.pdf`, `/vi/cv.pdf`, 404 cho `/fr/cv.pdf`
-- [ ] Xem PDF bằng mắt (EN + VI) — dấu tiếng Việt, xuống trang
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass, `pnpm test:e2e` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`; story E01-S11 ✅ trong epic
+- [x] Test: không có số điện thoại/ngày sinh trong text PDF; E2E tải `/en/cv.pdf`, `/vi/cv.pdf`, 404 cho `/fr/cv.pdf`
+- [x] Xem PDF bằng mắt (EN + VI) — dấu tiếng Việt, xuống trang
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass, `pnpm test:e2e` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`; story E01-S11 ✅ trong epic

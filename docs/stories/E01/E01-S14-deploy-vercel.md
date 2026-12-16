@@ -2,7 +2,7 @@
 id: E01-S14
 epic: E01
 title: "Deploy Vercel & kiểm tra Lighthouse"
-status: todo # todo | in-progress | done
+status: in-progress # todo | in-progress | done
 priority: must
 estimate: S # S ≈ ≤ nửa ngày · M ≈ 1–2 ngày · L ≈ 3–5 ngày
 depends_on: [E01-S11, E01-S12, E01-S13]

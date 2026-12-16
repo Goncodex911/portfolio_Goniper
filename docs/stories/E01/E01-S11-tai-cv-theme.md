@@ -19,6 +19,9 @@ depends_on: [E01-S07]
 - [ ] Dark/light theo hệ thống, có nút đổi
 - [ ] Không nhấp nháy theme khi tải trang
 
+## Quyết định (16/12/2026)
+- CV PDF **tạo từ `cvData`** (EN + VI), không dùng `CVProfile_HieuThuan.pdf` (có số điện thoại, lỗi chính tả). PDF không chứa số điện thoại/ngày sinh — giống web.
+
 ## Định nghĩa hoàn thành
 - [ ] Đạt toàn bộ tiêu chí chấp nhận
 - [ ] `/verify` pass (lint, typecheck, test, build)

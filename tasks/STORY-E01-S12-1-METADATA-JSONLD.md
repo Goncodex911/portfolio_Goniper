@@ -1,6 +1,6 @@
 # STORY-E01-S12-1: Metadata theo ngôn ngữ + JSON-LD `Person`
 
-> Story gốc: [E01-S12 · SEO & chia sẻ mạng xã hội](../docs/stories/E01/E01-S12-seo.md) · Trạng thái: todo
+> Story gốc: [E01-S12 · SEO & chia sẻ mạng xã hội](../docs/stories/E01/E01-S12-seo.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** chủ portfolio (Gon)
@@ -24,8 +24,8 @@
 - **Ngoài phạm vi:** ảnh OG, sitemap, robots, favicon (task 2); Google Search Console; domain riêng
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Unit test `siteUrl` (3 nguồn + bỏ `/` cuối) và `personJsonLd` (đủ trường, không có phone)
-- [ ] Kiểm tra tay: `curl` `<head>` của 4 trang (title, description, canonical, hreflang, JSON-LD)
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] Unit test `siteUrl` (3 nguồn + bỏ `/` cuối) và `personJsonLd` (đủ trường, không có phone)
+- [x] Kiểm tra tay: `curl` `<head>` của 4 trang (title, description, canonical, hreflang, JSON-LD)
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getDictionary, swapLocale, type Locale } from "@portfolio/shared/i18n";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,7 +11,8 @@ export function LanguageSwitcher({ lang }: { lang: Locale }) {
   // shortcut: a toggle fits two locales, switch to a menu if a third is added.
   const target: Locale = lang === "en" ? "vi" : "en";
   return (
-    <Link
+    // Plain <a>: a new [lang] remounts the root <html>, and only a full load re-runs the theme script.
+    <a
       href={swapLocale(pathname, target)}
       hrefLang={target}
       // The proxy reads this cookie on the next visit to "/".
@@ -23,6 +23,6 @@ export function LanguageSwitcher({ lang }: { lang: Locale }) {
     >
       <span className="sr-only">{getDictionary(lang).language.switchTo}: </span>
       <span lang={target}>{getDictionary(target).language.name}</span>
-    </Link>
+    </a>
   );
 }

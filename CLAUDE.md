@@ -51,7 +51,7 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 4. **Bảo mật:** không bao giờ commit hay đọc `.env*`; khóa API chỉ dùng phía server; mọi bảng Supabase bật RLS.
 5. **AI:** mọi endpoint AI phải có rate limit + fallback; không gọi LLM từ client.
 6. **3D:** model `.glb` phải nén (Draco/meshopt); giữ tải lần đầu ≤ 5 MB; tôn trọng `prefers-reduced-motion`.
-7. **Tài sản:** chỉ dùng asset có giấy phép rõ ràng (CC0/MIT), ghi nguồn vào `CREDITS.md`. Không sao chép nhân vật/bản đồ của game có sẵn hay code của template portfolio khác.
+7. **Tài sản:** chỉ dùng asset có giấy phép rõ ràng (CC0/MIT; riêng font cho phép SIL OFL 1.1), ghi nguồn vào `CREDITS.md`. Không sao chép nhân vật/bản đồ của game có sẵn hay code của template portfolio khác.
 8. TypeScript strict, không dùng `any` nếu tránh được. Validate input bằng Zod ở mọi ranh giới (API, form).
 
 ## Hoàn thành một tác vụ

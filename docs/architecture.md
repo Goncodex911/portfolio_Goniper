@@ -183,5 +183,6 @@ sequenceDiagram
 | 5 | Seed data dạng code | Sao lưu, review được qua git, fallback khi DB lỗi | Có hai nơi chứa dữ liệu → CMS là nguồn chính sau E02 |
 | 6 | Nhiều nhà cung cấp LLM + FAQ | Không phụ thuộc một gói miễn phí | Chất lượng trả lời có thể khác nhau giữa các model |
 | 7 | APK thay vì app store | App Store / Google Play có phí | Người dùng iPhone xem qua video demo |
+| 8 | CV PDF tạo lúc build từ `cvData` bằng `@react-pdf/renderer` + font Be Vietnam Pro (OFL) | Một nguồn dữ liệu, không lộ SĐT, EN/VI, chữ copy được cho ATS; không chạy server | Bố cục PDF viết riêng (không tái dùng component web); tắt ligature để ATS đọc đúng "fi" |
 
 Khi có quyết định mới quan trọng, thêm một dòng vào bảng này.

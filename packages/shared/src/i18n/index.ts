@@ -22,6 +22,7 @@ export const swapLocale = (path: string, locale: Locale): string => {
 // UI strings only; CV content is already bilingual in the seed data.
 const en = {
   language: { name: "English", switchTo: "Switch to Vietnamese" },
+  theme: { dark: "Dark mode" },
   modeSelect: {
     explore: "Explore the world",
     exploreHint: "Walk a 3D island where every place is part of my CV",
@@ -82,6 +83,7 @@ export type Dictionary = typeof en;
 // Typed as Dictionary so a missing or extra key fails typecheck.
 const vi: Dictionary = {
   language: { name: "Tiếng Việt", switchTo: "Chuyển sang tiếng Anh" },
+  theme: { dark: "Chế độ tối" },
   modeSelect: {
     explore: "Khám phá thế giới",
     exploreHint: "Dạo quanh hòn đảo 3D, mỗi nơi là một phần CV của tôi",

@@ -22,6 +22,7 @@ export const swapLocale = (path: string, locale: Locale): string => {
 // UI strings only; CV content is already bilingual in the seed data.
 const en = {
   language: { name: "English", switchTo: "Switch to Vietnamese" },
+  theme: { dark: "Dark mode" },
   modeSelect: {
     explore: "Explore the world",
     exploreHint: "Walk a 3D island where every place is part of my CV",
@@ -40,8 +41,41 @@ const en = {
     awards: "Awards",
     contact: "Contact",
   },
-  actions: { downloadCv: "Download CV", back: "Back", newTab: "(opens in a new tab)" },
+  actions: {
+    downloadCv: "Download CV",
+    back: "Back",
+    newTab: "(opens in a new tab)",
+    sourceCode: "Source code",
+    liveDemo: "Live demo",
+    close: "Close",
+    verify: "Verify",
+    source: "Source",
+  },
+  project: {
+    viewDetails: "View details",
+    problem: "Problem",
+    role: "Role",
+    solution: "Solution",
+    results: "Results",
+    personal: "Personal project",
+    team: "Team project",
+    teamSize: "{n} people",
+  },
+  zones: {
+    label: "Filter projects by area",
+    all: "All",
+    fullstack: "Fullstack",
+    mobile: "Mobile",
+    ai: "AI",
+    tools: "Tools",
+  },
   time: { present: "Present" },
+  experienceType: {
+    internship: "Internship",
+    "full-time": "Full-time",
+    "part-time": "Part-time",
+    freelance: "Freelance",
+  },
 };
 
 export type Dictionary = typeof en;
@@ -49,6 +83,7 @@ export type Dictionary = typeof en;
 // Typed as Dictionary so a missing or extra key fails typecheck.
 const vi: Dictionary = {
   language: { name: "Tiếng Việt", switchTo: "Chuyển sang tiếng Anh" },
+  theme: { dark: "Chế độ tối" },
   modeSelect: {
     explore: "Khám phá thế giới",
     exploreHint: "Dạo quanh hòn đảo 3D, mỗi nơi là một phần CV của tôi",
@@ -67,8 +102,41 @@ const vi: Dictionary = {
     awards: "Giải thưởng",
     contact: "Liên hệ",
   },
-  actions: { downloadCv: "Tải CV", back: "Quay lại", newTab: "(mở trong tab mới)" },
+  actions: {
+    downloadCv: "Tải CV",
+    back: "Quay lại",
+    newTab: "(mở trong tab mới)",
+    sourceCode: "Mã nguồn",
+    liveDemo: "Bản demo",
+    close: "Đóng",
+    verify: "Xác minh",
+    source: "Nguồn",
+  },
+  project: {
+    viewDetails: "Xem chi tiết",
+    problem: "Bài toán",
+    role: "Vai trò",
+    solution: "Giải pháp",
+    results: "Kết quả",
+    personal: "Dự án cá nhân",
+    team: "Dự án nhóm",
+    teamSize: "{n} người",
+  },
+  zones: {
+    label: "Lọc dự án theo lĩnh vực",
+    all: "Tất cả",
+    fullstack: "Fullstack",
+    mobile: "Mobile",
+    ai: "AI",
+    tools: "Công cụ",
+  },
   time: { present: "Hiện tại" },
+  experienceType: {
+    internship: "Thực tập",
+    "full-time": "Toàn thời gian",
+    "part-time": "Bán thời gian",
+    freelance: "Tự do",
+  },
 };
 
 const dictionaries: Record<Locale, Dictionary> = { en, vi };

@@ -1,6 +1,6 @@
 # STORY-E01-S12-2: Ảnh Open Graph, sitemap, robots, favicon
 
-> Story gốc: [E01-S12 · SEO & chia sẻ mạng xã hội](../docs/stories/E01/E01-S12-seo.md) · Trạng thái: todo
+> Story gốc: [E01-S12 · SEO & chia sẻ mạng xã hội](../docs/stories/E01/E01-S12-seo.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** chủ portfolio (Gon)
@@ -24,8 +24,8 @@
 - **Ngoài phạm vi:** ảnh OG riêng cho từng dự án, Google Search Console, `manifest.webmanifest`/PWA
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Không có logic mới không tầm thường (dùng `siteUrl` đã test ở task 1) → không cần unit test mới
-- [ ] Kiểm tra tay: tải ảnh OG `/en/opengraph-image`, `/vi/...` (xem bằng mắt, dấu tiếng Việt đúng); `curl /sitemap.xml`, `/robots.txt`; icon hiện trên tab
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`; story E01-S12 ✅ trong epic
+- [x] Không có logic mới không tầm thường (dùng `siteUrl` đã test ở task 1) → không cần unit test mới
+- [x] Kiểm tra tay: tải ảnh OG `/en/opengraph-image`, `/vi/...` (xem bằng mắt, dấu tiếng Việt đúng); `curl /sitemap.xml`, `/robots.txt`; icon hiện trên tab
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`; story E01-S12 ✅ trong epic

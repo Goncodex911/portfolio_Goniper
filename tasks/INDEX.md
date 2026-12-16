@@ -16,4 +16,4 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E01-S10-1 · Quick View: Kỹ năng theo nhóm](STORY-E01-S10-1-QV-SKILLS.md) | [E01-S10](../docs/stories/E01/E01-S10-qv-ky-nang-ngoai-ngu-cc-giai.md) |
 | ✅ | [STORY-E01-S10-2 · Quick View: Ngoại ngữ, Chứng chỉ, Giải thưởng](STORY-E01-S10-2-QV-LANGUAGES-CERTS-AWARDS.md) | [E01-S10](../docs/stories/E01/E01-S10-qv-ky-nang-ngoai-ngu-cc-giai.md) |
 | ✅ | [STORY-E01-S12-1 · Metadata theo ngôn ngữ + JSON-LD Person](STORY-E01-S12-1-METADATA-JSONLD.md) | [E01-S12](../docs/stories/E01/E01-S12-seo.md) |
-| ⬜ | [STORY-E01-S12-2 · Ảnh Open Graph, sitemap, robots, favicon](STORY-E01-S12-2-OG-SITEMAP-ROBOTS-ICON.md) | [E01-S12](../docs/stories/E01/E01-S12-seo.md) |
+| ✅ | [STORY-E01-S12-2 · Ảnh Open Graph, sitemap, robots, favicon](STORY-E01-S12-2-OG-SITEMAP-ROBOTS-ICON.md) | [E01-S12](../docs/stories/E01/E01-S12-seo.md) |

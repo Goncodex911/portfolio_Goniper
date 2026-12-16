@@ -47,6 +47,8 @@ const en = {
     sourceCode: "Source code",
     liveDemo: "Live demo",
     close: "Close",
+    verify: "Verify",
+    source: "Source",
   },
   project: {
     viewDetails: "View details",
@@ -64,6 +66,7 @@ const en = {
     fullstack: "Fullstack",
     mobile: "Mobile",
     ai: "AI",
+    tools: "Tools",
   },
   time: { present: "Present" },
   experienceType: {
@@ -104,6 +107,8 @@ const vi: Dictionary = {
     sourceCode: "Mã nguồn",
     liveDemo: "Bản demo",
     close: "Đóng",
+    verify: "Xác minh",
+    source: "Nguồn",
   },
   project: {
     viewDetails: "Xem chi tiết",
@@ -121,6 +126,7 @@ const vi: Dictionary = {
     fullstack: "Fullstack",
     mobile: "Mobile",
     ai: "AI",
+    tools: "Công cụ",
   },
   time: { present: "Hiện tại" },
   experienceType: {

@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ExternalLink } from "@/components/external-link";
 
 const filters = ["all", "fullstack", "mobile", "ai"] as const satisfies readonly (Zone | "all")[];
 
@@ -42,16 +43,14 @@ function ProjectLinks({ project: p, lang }: { project: Project; lang: Locale }) 
   return links.map(
     ([label, href]) =>
       href && (
-        <a
+        <ExternalLink
           key={label}
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          newTab={dict.actions.newTab}
           className={buttonVariants({ variant: "outline", size: "sm" })}
         >
           {label}
-          <span className="sr-only"> {dict.actions.newTab}</span>
-        </a>
+        </ExternalLink>
       ),
   );
 }

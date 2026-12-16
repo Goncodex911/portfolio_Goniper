@@ -1,21 +1,16 @@
 import { byNewest, cvData, formatPeriod } from "@portfolio/shared";
 import { getDictionary, type Locale } from "@portfolio/shared/i18n";
 import { Badge } from "@/components/ui/badge";
+import { ExternalLink } from "@/components/external-link";
 
 const item = "space-y-2 border-l-2 border-border pl-4";
 const meta = "text-sm text-muted-foreground";
 
 function Name({ text, url, newTab }: { text: string; url?: string | undefined; newTab: string }) {
   return url ? (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline-offset-4 hover:underline"
-    >
+    <ExternalLink href={url} newTab={newTab} className="underline-offset-4 hover:underline">
       {text}
-      <span className="sr-only"> {newTab}</span>
-    </a>
+    </ExternalLink>
   ) : (
     text
   );

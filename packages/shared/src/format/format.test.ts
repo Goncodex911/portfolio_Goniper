@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { byNewest, filterByZone, formatPeriod } from ".";
+import { byNewest, byNewestDate, filterByZone, formatMonth, formatPeriod, groupSkills } from ".";
+import { skillCategory } from "../schema";
 
 describe("byNewest", () => {
   it("puts ongoing first, then latest end, then latest start", () => {
@@ -53,5 +54,55 @@ describe("filterByZone", () => {
 
   it("returns an empty list when no item matches", () => {
     expect(filterByZone(items, "mobile")).toEqual([]);
+  });
+});
+
+describe("groupSkills", () => {
+  it("puts every schema category into one of the four groups, in display order", () => {
+    const skills = skillCategory.options.map((category) => ({ name: category, category }));
+    expect(groupSkills(skills).map((g) => [g.group, g.skills.map((s) => s.name)])).toEqual([
+      ["fullstack", ["language", "frontend", "backend", "database", "integration"]],
+      ["mobile", ["mobile"]],
+      ["ai", ["ai"]],
+      ["tools", ["devops", "tools", "soft"]],
+    ]);
+  });
+
+  it("keeps the original order inside a group and drops empty groups", () => {
+    const skills = [
+      { name: "Docker", category: "devops" as const },
+      { name: "React", category: "frontend" as const },
+      { name: "Git", category: "tools" as const },
+    ];
+    expect(groupSkills(skills)).toEqual([
+      { group: "fullstack", skills: [skills[1]] },
+      { group: "tools", skills: [skills[0], skills[2]] },
+    ]);
+  });
+});
+
+describe("byNewestDate", () => {
+  it("sorts newest first, keeps ties in order and puts undated items last", () => {
+    const items = [
+      { id: "undated-1" },
+      { id: "old", date: "2024-05" },
+      { id: "new-a", date: "2026-10" },
+      { id: "undated-2" },
+      { id: "new-b", date: "2026-10" },
+    ];
+    expect([...items].sort(byNewestDate).map((i) => i.id)).toEqual([
+      "new-a",
+      "new-b",
+      "old",
+      "undated-1",
+      "undated-2",
+    ]);
+  });
+});
+
+describe("formatMonth", () => {
+  it("formats a single month per locale", () => {
+    expect(formatMonth("2026-10", "en")).toBe("Oct 2026");
+    expect(formatMonth("2026-10", "vi")).toBe("10/2026");
   });
 });

@@ -4,6 +4,7 @@ import { cvData } from "@portfolio/shared";
 import { getDictionary, type Locale } from "@portfolio/shared/i18n";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { ExternalLink } from "@/components/external-link";
 
 const contact = buttonVariants({ variant: "outline", size: "sm" });
 const row = "flex flex-wrap justify-center gap-2 sm:justify-start";
@@ -53,10 +54,9 @@ export function ProfileSection({ lang }: { lang: Locale }) {
             </li>
             {external.map(([label, href]) => (
               <li key={label}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className={contact}>
+                <ExternalLink href={href} newTab={dict.actions.newTab} className={contact}>
                   {label}
-                  <span className="sr-only"> {dict.actions.newTab}</span>
-                </a>
+                </ExternalLink>
               </li>
             ))}
           </ul>

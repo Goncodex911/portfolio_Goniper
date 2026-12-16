@@ -1,6 +1,6 @@
 # STORY-E01-S14-2: Deploy Vercel từ `main` + README có link
 
-> Story gốc: [E01-S14 · Deploy Vercel & kiểm tra Lighthouse](../docs/stories/E01/E01-S14-deploy-vercel.md) · Trạng thái: todo
+> Story gốc: [E01-S14 · Deploy Vercel & kiểm tra Lighthouse](../docs/stories/E01/E01-S14-deploy-vercel.md) · Trạng thái: in-progress
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng

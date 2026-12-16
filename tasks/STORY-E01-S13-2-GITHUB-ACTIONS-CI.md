@@ -1,6 +1,6 @@
 # STORY-E01-S13-2: Workflow GitHub Actions `ci.yml` + cache
 
-> Story gốc: [E01-S13 · CI GitHub Actions + nền tảng test](../docs/stories/E01/E01-S13-ci-test.md) · Trạng thái: todo
+> Story gốc: [E01-S13 · CI GitHub Actions + nền tảng test](../docs/stories/E01/E01-S13-ci-test.md) · Trạng thái: in-progress (chờ CI xanh trên GitHub)
 
 ## 1. Mô tả (User Story)
 - **Là:** lập trình viên (Gon)
@@ -24,6 +24,6 @@
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
 - [ ] Workflow chạy xanh trên GitHub cho nhánh `feat/ci` (người dùng xác nhận ở tab Actions); lần chạy lại trúng cache
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass local
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass local
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
 - [ ] Cập nhật trạng thái trong `tasks/INDEX.md`; story E01-S13 ✅ trong epic

@@ -18,4 +18,4 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E01-S12-1 · Metadata theo ngôn ngữ + JSON-LD Person](STORY-E01-S12-1-METADATA-JSONLD.md) | [E01-S12](../docs/stories/E01/E01-S12-seo.md) |
 | ✅ | [STORY-E01-S12-2 · Ảnh Open Graph, sitemap, robots, favicon](STORY-E01-S12-2-OG-SITEMAP-ROBOTS-ICON.md) | [E01-S12](../docs/stories/E01/E01-S12-seo.md) |
 | ✅ | [STORY-E01-S13-1 · Vitest cho apps/web + Playwright E2E mở Quick View](STORY-E01-S13-1-VITEST-WEB-PLAYWRIGHT.md) | [E01-S13](../docs/stories/E01/E01-S13-ci-test.md) |
-| ⬜ | [STORY-E01-S13-2 · Workflow GitHub Actions ci.yml + cache](STORY-E01-S13-2-GITHUB-ACTIONS-CI.md) | [E01-S13](../docs/stories/E01/E01-S13-ci-test.md) |
+| 🟨 | [STORY-E01-S13-2 · Workflow GitHub Actions ci.yml + cache](STORY-E01-S13-2-GITHUB-ACTIONS-CI.md) | [E01-S13](../docs/stories/E01/E01-S13-ci-test.md) |

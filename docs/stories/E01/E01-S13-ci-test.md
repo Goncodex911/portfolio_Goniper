@@ -2,7 +2,7 @@
 id: E01-S13
 epic: E01
 title: "CI GitHub Actions + nền tảng test"
-status: in-progress # todo | in-progress | done
+status: done # todo | in-progress | done
 priority: must
 estimate: M # S ≈ ≤ nửa ngày · M ≈ 1–2 ngày · L ≈ 3–5 ngày
 depends_on: [E01-S01]

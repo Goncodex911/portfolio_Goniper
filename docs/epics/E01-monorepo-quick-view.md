@@ -39,7 +39,7 @@ Có trang portfolio 2D đầy đủ 9 mục, deploy trên Vercel, dùng được
 | ✅ | E01-S10 | [Quick View: Kỹ năng, Ngoại ngữ, Chứng chỉ, Giải thưởng](../stories/E01/E01-S10-qv-ky-nang-ngoai-ngu-cc-giai.md) | Must | M | E01-S04 |
 | ⬜ | E01-S11 | [Nút tải CV & dark/light mode](../stories/E01/E01-S11-tai-cv-theme.md) | Must | S | E01-S07 |
 | ✅ | E01-S12 | [SEO & chia sẻ mạng xã hội](../stories/E01/E01-S12-seo.md) | Must | S | E01-S07 |
-| 🟨 | E01-S13 | [CI GitHub Actions + nền tảng test](../stories/E01/E01-S13-ci-test.md) | Must | M | E01-S01 |
+| ✅ | E01-S13 | [CI GitHub Actions + nền tảng test](../stories/E01/E01-S13-ci-test.md) | Must | M | E01-S01 |
 | ⬜ | E01-S14 | [Deploy Vercel & kiểm tra Lighthouse](../stories/E01/E01-S14-deploy-vercel.md) | Must | S | E01-S11, E01-S12, E01-S13 |
 
 Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done

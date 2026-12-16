@@ -21,5 +21,5 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E01-S13-2 · Workflow GitHub Actions ci.yml + cache](STORY-E01-S13-2-GITHUB-ACTIONS-CI.md) | [E01-S13](../docs/stories/E01/E01-S13-ci-test.md) |
 | ✅ | [STORY-E01-S11-1 · Dark/light theo hệ thống + nút đổi, không nhấp nháy](STORY-E01-S11-1-THEME-TOGGLE.md) | [E01-S11](../docs/stories/E01/E01-S11-tai-cv-theme.md) |
 | ✅ | [STORY-E01-S11-2 · CV PDF từ cvData (EN/VI) + nút Tải CV](STORY-E01-S11-2-CV-PDF-DOWNLOAD.md) | [E01-S11](../docs/stories/E01/E01-S11-tai-cv-theme.md) |
-| ⬜ | [STORY-E01-S14-1 · Sẵn sàng production: env build + Lighthouse ≥ 90](STORY-E01-S14-1-PRODUCTION-READY-LIGHTHOUSE.md) | [E01-S14](../docs/stories/E01/E01-S14-deploy-vercel.md) |
+| ✅ | [STORY-E01-S14-1 · Sẵn sàng production: env build + Lighthouse ≥ 90](STORY-E01-S14-1-PRODUCTION-READY-LIGHTHOUSE.md) | [E01-S14](../docs/stories/E01/E01-S14-deploy-vercel.md) |
 | ⬜ | [STORY-E01-S14-2 · Deploy Vercel từ main + README có link](STORY-E01-S14-2-VERCEL-DEPLOY-README.md) | [E01-S14](../docs/stories/E01/E01-S14-deploy-vercel.md) |

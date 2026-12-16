@@ -1,6 +1,6 @@
 # STORY-E01-S14-1: Sẵn sàng production — biến môi trường build + Lighthouse ≥ 90 trên máy
 
-> Story gốc: [E01-S14 · Deploy Vercel & kiểm tra Lighthouse](../docs/stories/E01/E01-S14-deploy-vercel.md) · Trạng thái: todo
+> Story gốc: [E01-S14 · Deploy Vercel & kiểm tra Lighthouse](../docs/stories/E01/E01-S14-deploy-vercel.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -15,7 +15,7 @@
 - **AC1:** Given `turbo.json` · When build với `VERCEL_PROJECT_PRODUCTION_URL=example.vercel.app` · Then `sitemap.xml`, `og:url`, canonical và JSON-LD trong `.next` dùng `https://example.vercel.app`; đổi giá trị biến thì Turborepo **không** dùng lại cache build cũ
 - **AC2:** Given `next start` bản build production · When chạy Lighthouse (mobile, mặc định) cho `/en`, `/en/quick`, `/vi/quick` · Then cả 4 hạng mục Performance, Accessibility, Best Practices, SEO ≥ 90; ghi điểm vào task
 - **AC3:** Given Lighthouse báo lỗi dưới 90 · When sửa · Then chỉ sửa đúng nguyên nhân (ảnh, contrast, tên nút…), không thêm dependency; chạy lại đạt AC2
-- **AC4:** Given bước `playwright install --with-deps` trên CI từng treo > 10 phút · When sửa `ci.yml` · Then bước đó có `timeout-minutes` riêng (lỗi sớm thay vì chờ hết 20 phút)
+- **AC4:** ~~timeout riêng cho bước cài Chromium~~ — **bỏ (16/12/2026):** lần chạy "treo" thực ra mất 763 s rồi vẫn thành công; timeout 8 phút sẽ biến một lần chạy chậm thành lần chạy lỗi. Giữ `timeout-minutes: 20` của job.
 
 ## 4. Phạm vi kỹ thuật
 - **Sửa:** `turbo.json` (`build.env`: `NEXT_PUBLIC_SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL`); `.github/workflows/ci.yml` (timeout bước cài Chromium); các file UI mà Lighthouse chỉ ra (nếu có)
@@ -23,8 +23,19 @@
 - **Ngoài phạm vi:** tạo project Vercel, domain riêng, Lighthouse CI tự động trên mỗi PR, Vercel Analytics
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Kiểm tra AC1 bằng build có biến môi trường + grep `.next`
-- [ ] Bảng điểm Lighthouse 3 trang × 4 hạng mục ≥ 90
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass, `pnpm test:e2e` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] Kiểm tra AC1 bằng build có biến môi trường + grep `.next`
+- [x] Bảng điểm Lighthouse 3 trang × 4 hạng mục ≥ 90
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass, `pnpm test:e2e` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`
+
+## 6. Kết quả (16/12/2026)
+Lighthouse 12, mobile, `next start` trên máy (build với `VERCEL_PROJECT_PRODUCTION_URL=example.vercel.app`):
+
+| Trang | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| `/en` | 96 | 100 | 100 | 100 |
+| `/en/quick` | 94 | 100 | 100 | 100 |
+| `/vi/quick` | 93 | 100 | 100 | 100 |
+
+Không cần sửa UI. Chỉ số yếu nhất: LCP 2,7–3,1 s (mobile giả lập). AC1 kiểm tra bằng grep `.next`: sitemap, canonical, JSON-LD, `og:image` đều dùng domain từ biến môi trường.

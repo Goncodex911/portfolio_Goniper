@@ -1,6 +1,6 @@
 # STORY-E01-S11-1: Dark/light theo hệ thống + nút đổi, không nhấp nháy
 
-> Story gốc: [E01-S11 · Nút tải CV & dark/light mode](../docs/stories/E01/E01-S11-tai-cv-theme.md) · Trạng thái: todo
+> Story gốc: [E01-S11 · Nút tải CV & dark/light mode](../docs/stories/E01/E01-S11-tai-cv-theme.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -24,7 +24,7 @@
 - **Ngoài phạm vi:** chọn "theo hệ thống" thứ ba (chỉ 2 trạng thái + mặc định hệ thống), đổi bảng màu, theme cho 3D world
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] E2E cho AC1, AC2 (Playwright `colorScheme`)
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass, `pnpm test:e2e` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] E2E cho AC1, AC2 (Playwright `colorScheme`)
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass, `pnpm test:e2e` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`

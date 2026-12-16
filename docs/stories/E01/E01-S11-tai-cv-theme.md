@@ -2,7 +2,7 @@
 id: E01-S11
 epic: E01
 title: "Nút tải CV & dark/light mode"
-status: todo # todo | in-progress | done
+status: in-progress # todo | in-progress | done
 priority: must
 estimate: S # S ≈ ≤ nửa ngày · M ≈ 1–2 ngày · L ≈ 3–5 ngày
 depends_on: [E01-S07]

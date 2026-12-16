@@ -5,6 +5,8 @@ import { cvData, siteUrl } from "@portfolio/shared";
 import { isLocale, locales } from "@portfolio/shared/i18n";
 import { alternatesFor } from "@/lib/seo";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { themeScript } from "@/lib/theme";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -38,9 +40,18 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    // The theme script adds "dark" to <html> before hydration.
+    <html
+      lang={lang}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        <div className="fixed top-4 right-4 z-50">
+        <div className="fixed top-4 right-4 z-50 flex gap-2">
+          <ThemeToggle lang={lang} />
           <LanguageSwitcher lang={lang} />
         </div>
         {children}

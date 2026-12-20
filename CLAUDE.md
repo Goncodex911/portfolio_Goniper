@@ -59,9 +59,10 @@ Trước khi báo xong: chạy `pnpm lint && pnpm typecheck && pnpm test` (và `
 
 ## Git
 - **Không bao giờ commit hay push thẳng lên `main` hoặc `develop`.**
-- Luồng nhánh: `feat/<ten-viec>` (tách từ `develop`) → push nhánh feat → merge vào `develop` → `develop` merge vào `main`.
+- Luồng nhánh: `feat/<ten-viec>` (tách từ `develop`) → push nhánh feat → **Pull Request vào `develop`** → PR `develop` vào `main`.
   - Tên nhánh: `feat/` + tên việc dạng chữ thường, không dấu, nối bằng `-`, vd. `feat/quick-view-projects`.
-  - Merge dùng `--no-ff` để giữ lịch sử từng tính năng.
+  - Mỗi lần push nhánh feat: tạo PR vào `develop` bằng `gh pr create --base develop` (đã có PR đang mở thì push sẽ tự cập nhật PR đó). Không merge vào `develop` trên máy nữa (người dùng đặt 21/12/2026).
+  - Merge PR chỉ khi người dùng yêu cầu và CI xanh; dùng merge commit (không squash) để giữ lịch sử từng tính năng.
   - Merge `develop` → `main` chỉ khi người dùng xác nhận (đây là bản phát hành, Vercel deploy production từ `main`).
 - Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`; kèm ID story nếu có.
 - Chỉ commit/push khi người dùng yêu cầu. Remote dùng SSH.

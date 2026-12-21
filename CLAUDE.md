@@ -35,6 +35,7 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 - `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` — chạy qua `turbo run` cho mọi package có script tương ứng
 - `pnpm format` · `pnpm format:check` — Prettier (bỏ qua `*.md`, `.claude/`, lockfile)
 - `pnpm test:e2e` — build rồi chạy Playwright (Chromium) cho web. CI (`.github/workflows/ci.yml`) chạy format:check → lint → typecheck → test → build → test:e2e trên mọi push và PR vào `develop`/`main`; xem tab Actions hoặc `gh run list`
+- `pnpm db:test` — dựng Postgres local (cần Docker), **xóa và tạo lại DB local** từ `supabase/migrations`, rồi chạy test quyền pgTAP trong `supabase/tests`. Tạo migration: `pnpm exec supabase migration new <ten>`. CLI bản 3 mặc định là local; lệnh lên cloud phải có `--remote`
 - `pnpm --filter web dev` — chỉ chạy web (http://localhost:3000)
 - Thêm component shadcn: `cd apps/web && pnpm dlx shadcn@latest add <ten>` (MCP `shadcn` trong `.mcp.json` trỏ vào `apps/web`)
 - Next.js 16 có thay đổi lớn: đọc `apps/web/AGENTS.md` và docs trong `apps/web/node_modules/next/dist/docs/` trước khi viết code Next.

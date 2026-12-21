@@ -13,12 +13,14 @@
     "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:e2e": "turbo run test:e2e"
+    "test:e2e": "turbo run test:e2e",
+    "db:test": "supabase db start && supabase db reset --local --yes && supabase test db --local"
   },
   "prettier": "@portfolio/config/prettier",
   "devDependencies": {
     "@portfolio/config": "workspace:*",
     "prettier": "^3.10.2",
+    "supabase": "3.7.0",
     "turbo": "^2.11.14",
     "typescript": "~6.0.3"
   }

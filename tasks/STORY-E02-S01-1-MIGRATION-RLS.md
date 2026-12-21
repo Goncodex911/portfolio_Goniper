@@ -1,6 +1,6 @@
 # STORY-E02-S01-1: Migration 10 bảng + RLS, có test quyền
 
-> Story gốc: [E02-S01 · Supabase: migrations & RLS](../docs/stories/E02/E02-S01-supabase-migrations-rls.md) · Trạng thái: todo
+> Story gốc: [E02-S01 · Supabase: migrations & RLS](../docs/stories/E02/E02-S01-supabase-migrations-rls.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** lập trình viên (Gon)
@@ -20,7 +20,7 @@
 - **AC6:** Given push lên GitHub · When CI chạy · Then test quyền chạy trong một job riêng, song song với job `ci`
 
 ## 4. Phạm vi kỹ thuật
-- **Tạo:** `supabase/config.toml` (từ `supabase init`), `supabase/migrations/<timestamp>_content_and_inbox.sql`, `supabase/tests/rls.test.sql` (pgTAP)
+- **Tạo:** `supabase/config.jsonc` (từ `supabase init`), `supabase/migrations/<timestamp>_content_and_inbox.sql`, `supabase/tests/rls.test.sql` (pgTAP)
 - **Sửa:** `package.json` (devDependency `supabase` ghim phiên bản, script `db:test`), `pnpm-workspace.yaml` nếu CLI cần chạy build script, `.github/workflows/ci.yml` (job `db`), `CLAUDE.md` (lệnh mới), `docs/architecture.md` (ADR); xóa `supabase/migrations/.gitkeep`
 - **Quyết định thiết kế:**
   - **Admin nhận diện bằng `app_metadata.role`** trong JWT, vì user không tự sửa được trường này. RLS không đọc được biến môi trường `ADMIN_EMAIL`; gán quyền cho tài khoản thật làm ở E02-S04.
@@ -32,7 +32,7 @@
 - **Ngoài phạm vi:** bảng `guestbook` (có trong `PLAN.md` nhưng chưa có story nào dùng), `documents`/pgvector (E05), seed và sinh types (S02), đăng nhập (S04), Storage (S06)
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] pgTAP cho AC1–AC5, gồm một test quét **mọi** bảng `public` để bảng mới quên bật RLS sẽ làm test lỗi
-- [ ] `pnpm db:test` pass local; `pnpm lint && pnpm typecheck && pnpm test` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] pgTAP cho AC1–AC5, gồm một test quét **mọi** bảng `public` để bảng mới quên bật RLS sẽ làm test lỗi
+- [x] `pnpm db:test` pass local; `pnpm lint && pnpm typecheck && pnpm test` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`

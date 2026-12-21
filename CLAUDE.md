@@ -35,6 +35,7 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 - `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` — chạy qua `turbo run` cho mọi package có script tương ứng
 - `pnpm format` · `pnpm format:check` — Prettier (bỏ qua `*.md`, `.claude/`, lockfile)
 - `pnpm test:e2e` — build rồi chạy Playwright (Chromium) cho web. CI (`.github/workflows/ci.yml`) chạy format:check → lint → typecheck → test → build → test:e2e trên mọi push và PR vào `develop`/`main`; xem tab Actions hoặc `gh run list`
+- `pnpm db:test` — dựng Postgres local (cần Docker), **xóa và tạo lại DB local** từ `supabase/migrations`, rồi chạy test quyền pgTAP trong `supabase/tests`. Tạo migration: `pnpm exec supabase migration new <ten>`. CLI bản 3 mặc định là local; lệnh lên cloud phải có `--remote`
 - `pnpm --filter web dev` — chỉ chạy web (http://localhost:3000)
 - Thêm component shadcn: `cd apps/web && pnpm dlx shadcn@latest add <ten>` (MCP `shadcn` trong `.mcp.json` trỏ vào `apps/web`)
 - Next.js 16 có thay đổi lớn: đọc `apps/web/AGENTS.md` và docs trong `apps/web/node_modules/next/dist/docs/` trước khi viết code Next.
@@ -59,9 +60,10 @@ Trước khi báo xong: chạy `pnpm lint && pnpm typecheck && pnpm test` (và `
 
 ## Git
 - **Không bao giờ commit hay push thẳng lên `main` hoặc `develop`.**
-- Luồng nhánh: `feat/<ten-viec>` (tách từ `develop`) → push nhánh feat → merge vào `develop` → `develop` merge vào `main`.
+- Luồng nhánh: `feat/<ten-viec>` (tách từ `develop`) → push nhánh feat → **Pull Request vào `develop`** → PR `develop` vào `main`.
   - Tên nhánh: `feat/` + tên việc dạng chữ thường, không dấu, nối bằng `-`, vd. `feat/quick-view-projects`.
-  - Merge dùng `--no-ff` để giữ lịch sử từng tính năng.
+  - Mỗi lần push nhánh feat: tạo PR vào `develop` bằng `gh pr create --base develop` (đã có PR đang mở thì push sẽ tự cập nhật PR đó). Không merge vào `develop` trên máy nữa (người dùng đặt 21/12/2026).
+  - Merge PR chỉ khi người dùng yêu cầu và CI xanh; dùng merge commit (không squash) để giữ lịch sử từng tính năng.
   - Merge `develop` → `main` chỉ khi người dùng xác nhận (đây là bản phát hành, Vercel deploy production từ `main`).
 - Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`; kèm ID story nếu có.
 - Chỉ commit/push khi người dùng yêu cầu. Remote dùng SSH.

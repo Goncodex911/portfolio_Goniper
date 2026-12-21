@@ -157,7 +157,7 @@ sequenceDiagram
 | Rủi ro | Biện pháp |
 |---|---|
 | Lộ khóa API | Khóa chỉ ở server (`.env.local`, Vercel env); không có tiền tố `NEXT_PUBLIC_` |
-| Ghi trái phép vào DB | RLS trên mọi bảng; chỉ `ADMIN_EMAIL` có quyền ghi |
+| Ghi trái phép vào DB | RLS trên mọi bảng; chỉ tài khoản có `app_metadata.role = admin` được ghi nội dung |
 | Spam form / lạm dụng AI | Honeypot + rate limit theo IP (Upstash) |
 | Prompt injection | System prompt giới hạn chủ đề; tool chỉ trong danh sách cho phép; không đưa dữ liệu riêng tư vào ngữ cảnh |
 | Lộ thông tin cá nhân | SĐT chỉ có trong CV PDF; analytics không lưu IP thô |
@@ -184,5 +184,6 @@ sequenceDiagram
 | 6 | Nhiều nhà cung cấp LLM + FAQ | Không phụ thuộc một gói miễn phí | Chất lượng trả lời có thể khác nhau giữa các model |
 | 7 | APK thay vì app store | App Store / Google Play có phí | Người dùng iPhone xem qua video demo |
 | 8 | CV PDF tạo lúc build từ `cvData` bằng `@react-pdf/renderer` + font Be Vietnam Pro (OFL) | Một nguồn dữ liệu, không lộ SĐT, EN/VI, chữ copy được cho ATS; không chạy server | Bố cục PDF viết riêng (không tái dùng component web); tắt ligature để ATS đọc đúng "fi" |
+| 9 | Quyền admin trong RLS dựa vào `app_metadata.role`; `messages`/`events` chỉ server ghi | Postgres không đọc được `ADMIN_EMAIL`; user không tự sửa được `app_metadata`; anon key không vượt được rate limit | Gỡ quyền admin chỉ có hiệu lực khi JWT được làm mới |
 
 Khi có quyết định mới quan trọng, thêm một dòng vào bảng này.

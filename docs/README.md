@@ -26,7 +26,7 @@
 3. Làm theo **tiêu chí chấp nhận**; nếu phát sinh việc ngoài phạm vi → tạo story mới thay vì làm luôn.
 4. Kiểm tra theo **định nghĩa hoàn thành** (`/verify` với story có code).
 5. Đổi `status: done`, đánh dấu ✅ trong bảng epic; commit với message chứa ID, vd. `feat(web): quick view projects (E01-S09)`.
-   - Làm trên nhánh `feat/<ten-viec>` tách từ `develop` → push → merge vào `develop` → (khi phát hành) merge `develop` vào `main`. **Không push thẳng lên `main`.**
+   - Làm trên nhánh `feat/<ten-viec>` tách từ `develop` → push → tạo PR vào `develop` → (khi phát hành) PR `develop` vào `main`. **Không push thẳng lên `main`.**
 6. Khi mọi story `must` của epic xong và đạt DoD epic → đổi trạng thái epic và đánh dấu giai đoạn trong PLAN.md.
 
 ### Prompt mẫu với Claude Code

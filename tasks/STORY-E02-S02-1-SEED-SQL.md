@@ -1,6 +1,6 @@
 # STORY-E02-S02-1: `pnpm db:seed` sinh SQL upsert từ `cvData`
 
-> Story gốc: [E02-S02 · Script seed DB & sinh types](../docs/stories/E02/E02-S02-seed-db-gen-types.md) · Trạng thái: todo
+> Story gốc: [E02-S02 · Script seed DB & sinh types](../docs/stories/E02/E02-S02-seed-db-gen-types.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** lập trình viên (Gon)
@@ -25,8 +25,8 @@
 - **Ngoài phạm vi:** xóa dòng không còn trong seed (seed chỉ upsert), đọc DB từ web (S03), sinh types (S02-2), chạy seed lên production (S02-2)
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Unit test: đổi tên trường, `position`, id kebab không trùng, khứ hồi `toRows` → `fromRows` bằng `cvData`
-- [ ] Chạy `pnpm db:seed` 2 lần trên local, đếm dòng; `pnpm db:test` pass
-- [ ] `pnpm lint && pnpm typecheck && pnpm test` pass
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] Unit test: đổi tên trường, `position`, id kebab không trùng, khứ hồi `toRows` → `fromRows` bằng `cvData`
+- [x] Chạy `pnpm db:seed` 2 lần trên local, đếm dòng; `pnpm db:test` pass
+- [x] `pnpm lint && pnpm typecheck && pnpm test` pass
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`

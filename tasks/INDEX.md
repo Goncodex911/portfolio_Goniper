@@ -25,5 +25,5 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E01-S14-2 · Deploy Vercel từ main + README có link](STORY-E01-S14-2-VERCEL-DEPLOY-README.md) | [E01-S14](../docs/stories/E01/E01-S14-deploy-vercel.md) |
 | ✅ | [STORY-E02-S01-1 · Migration 10 bảng + RLS, có test quyền](STORY-E02-S01-1-MIGRATION-RLS.md) | [E02-S01](../docs/stories/E02/E02-S01-supabase-migrations-rls.md) |
 | ✅ | [STORY-E02-S01-2 · Đưa migration lên project Supabase thật](STORY-E02-S01-2-PUSH-SUPABASE-CLOUD.md) | [E02-S01](../docs/stories/E02/E02-S01-supabase-migrations-rls.md) |
-| ⬜ | [STORY-E02-S02-1 · `pnpm db:seed` sinh SQL upsert từ cvData](STORY-E02-S02-1-SEED-SQL.md) | [E02-S02](../docs/stories/E02/E02-S02-seed-db-gen-types.md) |
+| ✅ | [STORY-E02-S02-1 · `pnpm db:seed` sinh SQL upsert từ cvData](STORY-E02-S02-1-SEED-SQL.md) | [E02-S02](../docs/stories/E02/E02-S02-seed-db-gen-types.md) |
 | ⬜ | [STORY-E02-S02-2 · `pnpm db:types` + nạp seed lên production](STORY-E02-S02-2-DB-TYPES-REMOTE-SEED.md) | [E02-S02](../docs/stories/E02/E02-S02-seed-db-gen-types.md) |

@@ -27,7 +27,9 @@ select is_empty(
 do $$
 declare l constant jsonb := '{"en": "x", "vi": "x"}';
 begin
-  insert into profile values ('main', 'x', 'x', l, '{x}', l, 'x@example.com', '{}', '/x', l);
+  -- The real seed may already hold the profile.
+  insert into profile values ('main', 'x', 'x', l, '{x}', l, 'x@example.com', '{}', '/x', l)
+    on conflict (id) do nothing;
   insert into education values ('x', 0, l, null, l, l, l, '2025-01', null);
   insert into experience (id, company, role, type, location, start, summary)
     values ('x', 'x', l, 'internship', l, '2025-01', l);

@@ -2,7 +2,7 @@
 id: E02-S02
 epic: E02
 title: "Script seed DB & sinh types"
-status: in-progress # todo | in-progress | done
+status: done # todo | in-progress | done
 priority: must
 estimate: S # S ≈ ≤ nửa ngày · M ≈ 1–2 ngày · L ≈ 3–5 ngày
 depends_on: [E02-S01, E01-S04]

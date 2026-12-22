@@ -17,6 +17,7 @@
     "db:sql": "tsx scripts/seed-sql.ts > supabase/seed.sql",
     "db:seed": "pnpm db:sql && supabase db query -f supabase/seed.sql",
     "db:seed:remote": "pnpm db:sql && supabase db query --remote -f supabase/seed.sql",
+    "db:types": "supabase db start && supabase gen types --schema public > packages/shared/src/db/database.types.ts && prettier --write packages/shared/src/db/database.types.ts",
     "db:test": "pnpm db:sql && supabase db start && supabase db reset --yes && supabase test db"
   },
   "prettier": "@portfolio/config/prettier",

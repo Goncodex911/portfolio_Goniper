@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cv } from "../schema";
 import { cvData } from "../seed";
-import { contentTables, fromRows, kebab, seedSql, toRows } from ".";
+import { contentTables, type DbRows, fromRows, kebab, seedSql, toRows } from ".";
 
 describe("kebab", () => {
   it("makes database ids from names", () => {
@@ -36,7 +36,7 @@ describe("toRows", () => {
   });
 
   it("round-trips through fromRows, including nulls from Postgres", () => {
-    const fromDb = { ...rows };
+    const fromDb: DbRows = { ...rows };
     for (const t of contentTables) fromDb[t] = rows[t].map((r) => ({ url: null, ...r })).reverse();
     expect(cv.parse(fromRows(fromDb))).toEqual(cvData);
   });

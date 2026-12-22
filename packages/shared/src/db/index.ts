@@ -1,4 +1,5 @@
 import type { Cv } from "../schema";
+import type { Database } from "./database.types";
 
 /** Content tables of supabase/migrations, in the order they are seeded. */
 export const contentTables = [
@@ -14,7 +15,11 @@ export const contentTables = [
 export type ContentTable = (typeof contentTables)[number];
 
 type Row = Record<string, unknown>;
-export type Rows = Record<ContentTable, Row[]>;
+type Insert<T extends ContentTable> = Database["public"]["Tables"][T]["Insert"];
+/** What `toRows` builds: insert rows typed by the generated `database.types.ts`. */
+export type Rows = { [T in ContentTable]: Insert<T>[] };
+/** What `fromRows` reads: rows as Postgres returns them. */
+export type DbRows = Record<ContentTable, Row[]>;
 
 /** "Next.js (App Router)" → "next-js-app-router" */
 export const kebab = (text: string) =>
@@ -27,33 +32,47 @@ export const kebab = (text: string) =>
     .replace(/^-|-$/g, "");
 
 // Schema fields whose column name differs (camelCase in Zod, snake_case in Postgres).
-const columnOf: Record<string, string> = { fullName: "full_name", teamSize: "team_size" };
+const columnOf = { fullName: "full_name", teamSize: "team_size" } as const;
 const fieldOf = Object.fromEntries(Object.entries(columnOf).map(([f, c]) => [c, f]));
+type Column<K> = K extends keyof typeof columnOf ? (typeof columnOf)[K] : K;
+type Renamed<T> = { [K in keyof T as Column<K>]: T[K] };
 
-const rename = (row: Row, names: Record<string, string>) =>
+const rename = (row: object, names: Record<string, string>) =>
   Object.fromEntries(Object.entries(row).map(([k, v]) => [names[k] ?? k, v]));
+
+const toColumns = <T extends object>(row: T) => rename(row, columnOf) as Renamed<T>;
 
 // Skills and languages have no id in the schema; the database needs one.
 const withIds = <T>(items: readonly T[], idOf: (item: T) => string) => {
-  const ids = items.map(idOf);
+  const rows = items.map((item) => ({ id: idOf(item), ...item }));
+  const ids = rows.map((r) => r.id);
   const duplicate = ids.find((id, i) => !id || ids.indexOf(id) !== i);
   if (duplicate !== undefined) throw new Error(`Duplicate or empty id "${duplicate}"`);
-  return items.map((item, i) => ({ id: ids[i], ...item }));
+  return rows;
 };
 
-const listed = (items: readonly object[]) =>
-  items.map((item, position) => rename({ ...item, position }, columnOf));
+/**
+ * Types `rows` as inserts into `table`. A key that is not a column is an error too, so a
+ * column renamed in a migration (after `pnpm db:types`) fails typecheck here.
+ */
+const into = <T extends ContentTable, R extends Insert<T>>(
+  _table: T,
+  rows: (R & Record<Exclude<keyof R, keyof Insert<T>>, never>)[],
+): Insert<T>[] => rows;
+
+const listed = <T extends object>(items: readonly T[]) =>
+  items.map((item, position) => toColumns({ ...item, position }));
 
 /** CV → one array of rows per table; list order becomes `position`. */
 export const toRows = (cv: Cv): Rows => ({
-  profile: [rename({ id: "main", ...cv.profile }, columnOf)],
-  education: listed(cv.education),
-  experience: listed(cv.experience),
-  projects: listed(cv.projects),
-  skills: listed(withIds(cv.skills, (s) => kebab(s.name))),
-  languages: listed(withIds(cv.languages, (l) => kebab(l.name.en))),
-  certificates: listed(cv.certificates),
-  awards: listed(cv.awards),
+  profile: into("profile", [toColumns({ id: "main", ...cv.profile })]),
+  education: into("education", listed(cv.education)),
+  experience: into("experience", listed(cv.experience)),
+  projects: into("projects", listed(cv.projects)),
+  skills: into("skills", listed(withIds(cv.skills, (s) => kebab(s.name)))),
+  languages: into("languages", listed(withIds(cv.languages, (l) => kebab(l.name.en)))),
+  certificates: into("certificates", listed(cv.certificates)),
+  awards: into("awards", listed(cv.awards)),
 });
 
 // Postgres returns null for empty optional columns; the schema wants the key absent.
@@ -72,7 +91,7 @@ const items = (rows: Row[], drop = ["position"]) =>
 const withoutId = (rows: Row[]) => items(rows, ["position", "id"]);
 
 /** Inverse of `toRows`. The result is unvalidated: parse it with the `cv` schema. */
-export const fromRows = (rows: Rows): unknown => ({
+export const fromRows = (rows: DbRows): unknown => ({
   profile: withoutId(rows.profile)[0],
   education: items(rows.education),
   experience: items(rows.experience),

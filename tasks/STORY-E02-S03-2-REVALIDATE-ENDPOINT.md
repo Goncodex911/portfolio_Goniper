@@ -1,0 +1,30 @@
+# STORY-E02-S03-2: Endpoint `/api/revalidate` bảo vệ bằng secret
+
+> Story gốc: [E02-S03 · Lớp truy cập dữ liệu + ISR](../docs/stories/E02/E02-S03-data-layer-isr.md) · Trạng thái: todo
+
+## 1. Mô tả (User Story)
+- **Là:** chủ portfolio
+- **Tôi muốn:** gọi một endpoint để trang tĩnh lấy dữ liệu mới từ DB mà không cần build lại
+- **Để:** sửa nội dung (sau này qua CMS) là hiện lên trang trong vài giây
+
+## 2. Tiền điều kiện
+- STORY-E02-S03-1 ✅ (`getCv` có `cacheTag("cv")`)
+- Người dùng tự tạo `REVALIDATE_SECRET` (chuỗi ngẫu nhiên ≥ 32 ký tự) và thêm vào Vercel; không dán vào chat
+
+## 3. Tiêu chí chấp nhận (Gherkin)
+- **AC1:** Given header `Authorization: Bearer <REVALIDATE_SECRET>` đúng · When `POST /api/revalidate` · Then gọi `revalidateTag("cv", "max")`, trả 200 `{ revalidated: true }`
+- **AC2:** Given thiếu header, sai secret, hoặc server chưa đặt `REVALIDATE_SECRET` · When gọi · Then trả 401, không revalidate; so sánh secret bằng thời gian hằng (`timingSafeEqual`)
+- **AC3:** Given method khác POST · When gọi · Then 405 (mặc định của Route Handler)
+- **AC4:** Given production đã deploy · When đổi một giá trị trên DB rồi gọi endpoint · Then lượt xem kế tiếp sau đó hiện giá trị mới; trả lại giá trị cũ và revalidate lần nữa
+
+## 4. Phạm vi kỹ thuật
+- **Tạo:** `apps/web/app/api/revalidate/route.ts`, test cho phần kiểm secret
+- **Sửa:** `CLAUDE.md` (cách gọi revalidate), `docs/architecture.md` (ADR nếu chọn cách cache khác dự kiến)
+- **Ngoài phạm vi:** CMS tự gọi revalidate (S05), rate limit (endpoint chỉ revalidate, không tốn tiền; secret là đủ)
+
+## 5. Kiểm thử & Định nghĩa hoàn thành
+- [ ] Test: đúng secret → 200; thiếu/sai/server không có secret → 401
+- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [ ] AC4 kiểm trên production, kết quả ghi vào task
+- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`; story E02-S03 ✅ trong epic

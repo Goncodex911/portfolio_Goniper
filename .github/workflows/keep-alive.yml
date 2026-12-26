@@ -1,0 +1,33 @@
+# Supabase Free pauses a project after ~7 days without activity; one read every 3 days keeps it up.
+# GitHub runs `schedule` only from the default branch (main).
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "0 3 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the profile row
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::missing secret SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY"
+            exit 1
+          fi
+          body=$(curl -sS --fail --retry 3 --max-time 30 \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" "$SUPABASE_URL/rest/v1/profile?select=id")
+          if [ "$body" != '[{"id":"main"}]' ]; then
+            echo "::error::expected exactly one profile row"
+            exit 1
+          fi
+          echo "Supabase answered with the profile row."

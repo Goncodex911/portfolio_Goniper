@@ -35,6 +35,7 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 - `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` — chạy qua `turbo run` cho mọi package có script tương ứng
 - `pnpm format` · `pnpm format:check` — Prettier (bỏ qua `*.md`, `.claude/`, lockfile)
 - `pnpm test:e2e` — build rồi chạy Playwright (Chromium) cho web. CI (`.github/workflows/ci.yml`) chạy format:check → lint → typecheck → test → build → test:e2e trên mọi push và PR vào `develop`/`main`; xem tab Actions hoặc `gh run list`
+- `.github/workflows/keep-alive.yml` — 3 ngày đọc DB production một lần để Supabase Free không tạm dừng (chỉ chạy từ `main`; cần GitHub secret `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`). Job đỏ = DB lỗi/tạm dừng, GitHub gửi email
 - `pnpm db:test` — dựng Postgres local (cần Docker), **xóa và tạo lại DB local** từ `supabase/migrations` + seed, rồi chạy test quyền pgTAP trong `supabase/tests`. Tạo migration: `pnpm exec supabase migration new <ten>`. CLI bản 3 mặc định là local; lệnh lên cloud phải có `--remote`
 - `pnpm db:seed` — sinh `supabase/seed.sql` (gitignored) từ `cvData` rồi upsert vào DB local, chạy lại bao nhiêu lần cũng được. `pnpm db:seed:remote` ghi lên cloud (CLI hỏi xác nhận, chỉ chạy khi người dùng đồng ý)
 - `pnpm db:types` — sinh `packages/shared/src/db/database.types.ts` từ DB local (chạy sau mỗi migration rồi commit file này); `toRows` gắn kiểu theo nó nên đổi tên cột sẽ làm typecheck lỗi

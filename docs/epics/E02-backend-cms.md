@@ -36,7 +36,7 @@ Nội dung nằm trong Supabase, quản lý qua trang /admin, có form liên h�
 | ⬜ | E02-S06 | [Upload ảnh lên Supabase Storage](../stories/E02/E02-S06-upload-anh.md) | Should | S | E02-S05 |
 | ⬜ | E02-S07 | [Form liên hệ](../stories/E02/E02-S07-form-lien-he.md) | Must | M | E02-S01 |
 | ⬜ | E02-S08 | [Ghi sự kiện & dashboard thống kê](../stories/E02/E02-S08-analytics-dashboard.md) | Could | M | E02-S04 |
-| ⬜ | E02-S09 | [Workflow giữ Supabase hoạt động](../stories/E02/E02-S09-keep-alive.md) | Must | S | E02-S01 |
+| 🟨 | E02-S09 | [Workflow giữ Supabase hoạt động](../stories/E02/E02-S09-keep-alive.md) | Must | S | E02-S01 |
 
 Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 

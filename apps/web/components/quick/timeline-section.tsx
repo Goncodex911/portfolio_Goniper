@@ -1,5 +1,6 @@
-import { byNewest, cvData, formatPeriod } from "@portfolio/shared";
+import { byNewest, formatPeriod } from "@portfolio/shared";
 import { getDictionary, type Locale } from "@portfolio/shared/i18n";
+import { getCv } from "@/lib/cv";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "@/components/external-link";
 
@@ -17,10 +18,11 @@ function Name({ text, url, newTab }: { text: string; url?: string | undefined; n
 }
 
 // Education and experience as two newest-first timelines.
-export function TimelineSection({ lang }: { lang: Locale }) {
+export async function TimelineSection({ lang }: { lang: Locale }) {
+  const cv = await getCv();
   const dict = getDictionary(lang);
-  const experience = [...cvData.experience].sort(byNewest);
-  const education = [...cvData.education].sort(byNewest);
+  const experience = [...cv.experience].sort(byNewest);
+  const education = [...cv.education].sort(byNewest);
 
   return (
     <>

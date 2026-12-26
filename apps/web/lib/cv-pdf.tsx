@@ -9,15 +9,9 @@ import {
   View,
   renderToBuffer,
 } from "@react-pdf/renderer";
-import {
-  byNewest,
-  byNewestDate,
-  cvData,
-  formatMonth,
-  formatPeriod,
-  groupSkills,
-} from "@portfolio/shared";
+import { byNewest, byNewestDate, formatMonth, formatPeriod, groupSkills } from "@portfolio/shared";
 import { getDictionary, type Locale } from "@portfolio/shared/i18n";
+import type { Cv } from "@portfolio/shared";
 
 // Server/build only: never import this from a client component.
 const fonts = path.join(process.cwd(), "assets/fonts");
@@ -79,13 +73,13 @@ const H2 = ({ children }: { children: string }) => (
   </Text>
 );
 
-function CvDocument({ lang }: { lang: Locale }) {
-  const { profile: p, languages, awards } = cvData;
+function CvDocument({ lang, cv }: { lang: Locale; cv: Cv }) {
+  const { profile: p, languages, awards } = cv;
   const dict = getDictionary(lang);
-  const experience = [...cvData.experience].sort(byNewest);
-  const education = [...cvData.education].sort(byNewest);
-  const projects = [...cvData.projects].sort(byNewest);
-  const certificates = [...cvData.certificates].sort(byNewestDate);
+  const experience = [...cv.experience].sort(byNewest);
+  const education = [...cv.education].sort(byNewest);
+  const projects = [...cv.projects].sort(byNewest);
+  const certificates = [...cv.certificates].sort(byNewestDate);
 
   return (
     <Document title={`${p.fullName} — CV`} author={p.fullName} language={lang}>
@@ -152,7 +146,7 @@ function CvDocument({ lang }: { lang: Locale }) {
         ))}
 
         <H2>{dict.sections.skills}</H2>
-        {groupSkills(cvData.skills).map(({ group, skills }) => (
+        {groupSkills(cv.skills).map(({ group, skills }) => (
           <Text key={group}>
             <Text style={s.title}>{dict.zones[group]}: </Text>
             {skills.map((sk) => sk.name).join(", ")}
@@ -202,4 +196,5 @@ function CvDocument({ lang }: { lang: Locale }) {
   );
 }
 
-export const renderCv = (lang: Locale) => renderToBuffer(<CvDocument lang={lang} />);
+export const renderCv = (lang: Locale, cv: Cv) =>
+  renderToBuffer(<CvDocument lang={lang} cv={cv} />);

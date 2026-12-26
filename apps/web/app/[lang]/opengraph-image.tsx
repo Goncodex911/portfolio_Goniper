@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 import { cvData } from "@portfolio/shared";
 import { isLocale, locales } from "@portfolio/shared/i18n";
+import { getCv } from "@/lib/cv";
 
-const { fullName, nickname, headline, roles } = cvData.profile;
-
-export const alt = `${fullName} (${nickname}) — ${roles.join(" · ")}`;
+// shortcut: `alt` must be a static export, so it comes from the seed; move to generateImageMetadata if name or roles change in the CMS.
+const seed = cvData.profile;
+export const alt = `${seed.fullName} (${seed.nickname}) — ${seed.roles.join(" · ")}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,6 +17,7 @@ export function generateStaticParams() {
 export default async function OpenGraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const locale = isLocale(lang) ? lang : "en";
+  const { fullName, nickname, headline, roles } = (await getCv()).profile;
   return new ImageResponse(
     <div
       style={{

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
-import { cvData } from "@portfolio/shared";
 import { getDictionary, type Locale } from "@portfolio/shared/i18n";
+import { getCv } from "@/lib/cv";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { ExternalLink } from "@/components/external-link";
@@ -10,8 +10,9 @@ const contact = buttonVariants({ variant: "outline", size: "sm" });
 const row = "flex flex-wrap justify-center gap-2 sm:justify-start";
 
 // Server-only panel; the 3D world (E03) can reuse it.
-export function ProfileSection({ lang }: { lang: Locale }) {
-  const p = cvData.profile;
+export async function ProfileSection({ lang }: { lang: Locale }) {
+  const cv = await getCv();
+  const p = cv.profile;
   const dict = getDictionary(lang);
   const external = [
     ["GitHub", p.links.github],

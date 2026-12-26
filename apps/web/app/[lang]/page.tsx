@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cvData } from "@portfolio/shared";
 import { getDictionary, isLocale } from "@portfolio/shared/i18n";
+import { getCv } from "@/lib/cv";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -13,7 +13,7 @@ export default async function ModeSelect({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang).modeSelect;
-  const { fullName, nickname, headline } = cvData.profile;
+  const { fullName, nickname, headline } = (await getCv()).profile;
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-10 p-8">

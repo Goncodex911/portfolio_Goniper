@@ -27,6 +27,6 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E02-S01-2 · Đưa migration lên project Supabase thật](STORY-E02-S01-2-PUSH-SUPABASE-CLOUD.md) | [E02-S01](../docs/stories/E02/E02-S01-supabase-migrations-rls.md) |
 | ✅ | [STORY-E02-S02-1 · `pnpm db:seed` sinh SQL upsert từ cvData](STORY-E02-S02-1-SEED-SQL.md) | [E02-S02](../docs/stories/E02/E02-S02-seed-db-gen-types.md) |
 | ✅ | [STORY-E02-S02-2 · `pnpm db:types` + nạp seed lên production](STORY-E02-S02-2-DB-TYPES-REMOTE-SEED.md) | [E02-S02](../docs/stories/E02/E02-S02-seed-db-gen-types.md) |
-| ⬜ | [STORY-E02-S03-1 · Data layer `getCv()` đọc DB, fallback seed](STORY-E02-S03-1-DATA-LAYER-FALLBACK.md) | [E02-S03](../docs/stories/E02/E02-S03-data-layer-isr.md) |
+| ✅ | [STORY-E02-S03-1 · Data layer `getCv()` đọc DB, fallback seed](STORY-E02-S03-1-DATA-LAYER-FALLBACK.md) | [E02-S03](../docs/stories/E02/E02-S03-data-layer-isr.md) |
 | ⬜ | [STORY-E02-S03-2 · Endpoint `/api/revalidate` bảo vệ bằng secret](STORY-E02-S03-2-REVALIDATE-ENDPOINT.md) | [E02-S03](../docs/stories/E02/E02-S03-data-layer-isr.md) |
 | 🟨 | [STORY-E02-S09-1 · Workflow `keep-alive.yml` truy vấn Supabase định kỳ](STORY-E02-S09-1-KEEP-ALIVE-WORKFLOW.md) | [E02-S09](../docs/stories/E02/E02-S09-keep-alive.md) |

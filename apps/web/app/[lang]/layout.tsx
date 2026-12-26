@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Download } from "lucide-react";
-import { cvData, siteUrl } from "@portfolio/shared";
+import { siteUrl } from "@portfolio/shared";
 import { getDictionary, isLocale, locales } from "@portfolio/shared/i18n";
 import { buttonVariants } from "@/components/ui/button";
 import { alternatesFor } from "@/lib/seo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { themeScript } from "@/lib/theme";
+import { getCv } from "@/lib/cv";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -24,7 +25,7 @@ const geistMono = Geist_Mono({
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { fullName, nickname, headline } = cvData.profile;
+  const { fullName, nickname, headline } = (await getCv()).profile;
   const name = `${fullName} (${nickname})`;
   return {
     metadataBase: new URL(siteUrl(process.env)),

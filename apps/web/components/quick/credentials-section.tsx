@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { byNewestDate, cvData, formatMonth } from "@portfolio/shared";
+import { byNewestDate, formatMonth } from "@portfolio/shared";
 import { getDictionary, type Locale } from "@portfolio/shared/i18n";
+import { getCv } from "@/lib/cv";
 import { buttonVariants } from "@/components/ui/button";
 import { ExternalLink } from "@/components/external-link";
 
@@ -9,10 +10,11 @@ const meta = "text-sm text-muted-foreground";
 const link = `${buttonVariants({ variant: "link", size: "sm" })} px-0`;
 
 // Languages, certificates and awards: short lists, server-rendered, no client JS.
-export function CredentialsSection({ lang }: { lang: Locale }) {
+export async function CredentialsSection({ lang }: { lang: Locale }) {
+  const cv = await getCv();
   const dict = getDictionary(lang);
   const { newTab } = dict.actions;
-  const certificates = [...cvData.certificates].sort(byNewestDate);
+  const certificates = [...cv.certificates].sort(byNewestDate);
 
   return (
     <>
@@ -21,7 +23,7 @@ export function CredentialsSection({ lang }: { lang: Locale }) {
           {dict.sections.languages}
         </h2>
         <ul className="space-y-2">
-          {cvData.languages.map((l) => (
+          {cv.languages.map((l) => (
             <li key={l.name.en}>
               <span className="font-semibold">{l.name[lang]}</span>
               <span className={meta}> — {l.level[lang]}</span>
@@ -60,7 +62,7 @@ export function CredentialsSection({ lang }: { lang: Locale }) {
           {dict.sections.awards}
         </h2>
         <ul className="space-y-6">
-          {cvData.awards.map((a) => (
+          {cv.awards.map((a) => (
             <li key={a.id} className="flex flex-col gap-4 sm:flex-row">
               {a.image && (
                 <Image

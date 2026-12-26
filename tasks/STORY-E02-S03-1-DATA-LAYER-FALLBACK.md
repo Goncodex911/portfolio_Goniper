@@ -1,6 +1,6 @@
 # STORY-E02-S03-1: Data layer `getCv()` đọc DB, fallback seed
 
-> Story gốc: [E02-S03 · Lớp truy cập dữ liệu + ISR](../docs/stories/E02/E02-S03-data-layer-isr.md) · Trạng thái: todo
+> Story gốc: [E02-S03 · Lớp truy cập dữ liệu + ISR](../docs/stories/E02/E02-S03-data-layer-isr.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** nhà tuyển dụng
@@ -20,13 +20,21 @@
 
 ## 4. Phạm vi kỹ thuật
 - **Tạo:** `apps/web/lib/cv.ts` (`getCv`, phần thuần `loadCv(fetchRows)` để test), `apps/web/lib/cv.test.ts`
-- **Sửa:** `app/[lang]/layout.tsx`, `page.tsx`, `quick/page.tsx`, `opengraph-image.tsx`, `cv.pdf/route.ts`, `lib/cv-pdf.tsx`, các `components/quick/*-section.tsx` (nhận `cv` qua props thay vì import `cvData`); `turbo.json` `build.env` thêm 2 biến Supabase; `apps/web/package.json` thêm `@supabase/supabase-js` (client typed `Database`, S04 cũng dùng)
+- **Sửa:** `app/[lang]/layout.tsx`, `page.tsx`, `quick/page.tsx`, `opengraph-image.tsx`, `cv.pdf/route.ts`, `lib/cv-pdf.tsx`, các `components/quick/*-section.tsx` (nhận `cv` qua props thay vì import `cvData`); `turbo.json` `build.env` thêm 2 biến Supabase; `packages/shared/package.json` export `./db`. Đọc bằng `fetch` tới PostgREST (không thêm `@supabase/supabase-js`; S04 sẽ thêm `@supabase/ssr` khi cần auth)
 - **Package liên quan:** `packages/shared` (`fromRows`, `cv`, `cvData`, `contentTables`)
 - **Ngoài phạm vi:** endpoint revalidate (S03-2), auth/CMS (S04–S05), mobile
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Unit test `loadCv`: dữ liệu DB hợp lệ → dùng DB; fetch ném lỗi → seed; dữ liệu sai schema → seed
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass; `pnpm test:e2e` pass
-- [ ] Build local có env: trang đọc từ DB (kiểm bằng một giá trị khác seed trên DB local)
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+- [x] Unit test `loadCv`: dữ liệu DB hợp lệ → dùng DB; fetch ném lỗi → seed; dữ liệu sai schema → seed
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass; `pnpm test:e2e` pass
+- [x] Build local có env: trang đọc từ DB (kiểm bằng một giá trị khác seed trên DB local)
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`
+
+## 6. Kết quả (26/12/2026)
+- Build không env (như CI): log "CV: using seed data", mọi trang vẫn ○/● tĩnh; `pnpm test:e2e` 10/10.
+- Build trỏ DB local đã đổi `nickname`: HTML tĩnh của `/en`, `/vi`, `/en/quick` có giá trị từ DB.
+- Unit test `loadCv`: DB hợp lệ → dùng DB; lỗi đọc → seed; sai schema → seed.
+- Đọc bằng `fetch` tới PostgREST (timeout 5 s/bảng), không thêm `@supabase/supabase-js`. `cacheLife("hours")` để bản build rơi về seed tự hồi phục.
+- `alt` của ảnh OG vẫn lấy từ seed (export tĩnh), có ghi chú `shortcut:`.
+- Review: không có phát hiện. Còn lại phía người dùng: thêm 2 env Supabase trên Vercel.

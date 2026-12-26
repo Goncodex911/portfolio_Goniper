@@ -30,9 +30,9 @@ Nội dung nằm trong Supabase, quản lý qua trang /admin, có form liên h�
 |---|---|---|---|---|---|
 | ✅ | E02-S01 | [Supabase: migrations & RLS](../stories/E02/E02-S01-supabase-migrations-rls.md) | Must | M | E01-S03 |
 | ✅ | E02-S02 | [Script seed DB & sinh types](../stories/E02/E02-S02-seed-db-gen-types.md) | Must | S | E02-S01, E01-S04 |
-| ⬜ | E02-S03 | [Lớp truy cập dữ liệu + ISR](../stories/E02/E02-S03-data-layer-isr.md) | Must | M | E02-S02 |
+| 🟨 | E02-S03 | [Lớp truy cập dữ liệu + ISR](../stories/E02/E02-S03-data-layer-isr.md) | Must | M | E02-S02 |
 | ⬜ | E02-S04 | [Đăng nhập trang quản trị](../stories/E02/E02-S04-auth-admin.md) | Must | S | E02-S01 |
-| ⬜ | E02-S05 | [CMS: thêm/sửa/xoá nội dung](../stories/E02/E02-S05-cms-crud.md) | Must | L | E02-S04, E02-S03 |
+| 🟨 | E02-S05 | [CMS: thêm/sửa/xoá nội dung](../stories/E02/E02-S05-cms-crud.md) | Must | L | E02-S04, E02-S03 |
 | ⬜ | E02-S06 | [Upload ảnh lên Supabase Storage](../stories/E02/E02-S06-upload-anh.md) | Should | S | E02-S05 |
 | ⬜ | E02-S07 | [Form liên hệ](../stories/E02/E02-S07-form-lien-he.md) | Must | M | E02-S01 |
 | ⬜ | E02-S08 | [Ghi sự kiện & dashboard thống kê](../stories/E02/E02-S08-analytics-dashboard.md) | Could | M | E02-S04 |

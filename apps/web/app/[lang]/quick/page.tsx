@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { cvData, jsonLdScript, personJsonLd, siteUrl } from "@portfolio/shared";
+import { jsonLdScript, personJsonLd, siteUrl } from "@portfolio/shared";
 import { isLocale, getDictionary } from "@portfolio/shared/i18n";
 import { alternatesFor } from "@/lib/seo";
+import { getCv } from "@/lib/cv";
 import { CredentialsSection } from "@/components/quick/credentials-section";
 import { ProfileSection } from "@/components/quick/profile-section";
 import { ProjectsSection } from "@/components/quick/projects-section";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/quick">): 
 export default async function QuickView({ params }: PageProps<"/[lang]/quick">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+  const { profile } = await getCv();
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-16 sm:px-8">
       <Link
@@ -34,7 +36,7 @@ export default async function QuickView({ params }: PageProps<"/[lang]/quick">) 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: jsonLdScript(personJsonLd(cvData.profile, lang, siteUrl(process.env))),
+          __html: jsonLdScript(personJsonLd(profile, lang, siteUrl(process.env))),
         }}
       />
       <ProfileSection lang={lang} />

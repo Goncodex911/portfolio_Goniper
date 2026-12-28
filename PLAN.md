@@ -189,12 +189,12 @@ flowchart LR
 
 ### Giai đoạn 2 — Backend + CMS (1–2 tuần) · *chứng minh Fullstack*
 - [ ] Supabase: migrations cho các bảng nội dung + `messages` (liên hệ) + `guestbook` + `events` (analytics); bật **RLS** (public chỉ đọc, admin mới ghi).
-- [ ] Script seed từ `packages/shared` → DB.
-- [ ] Quick View đọc từ DB (SSG/ISR) thay vì file tĩnh.
+- [x] Script seed từ `packages/shared` → DB.
+- [x] Quick View đọc từ DB (SSG/ISR) thay vì file tĩnh.
 - [ ] `/admin`: đăng nhập Supabase Auth (chỉ tài khoản của tôi), CRUD toàn bộ nội dung, upload ảnh lên Storage, gọi revalidate sau khi lưu.
 - [ ] Form liên hệ: validate Zod, chống spam (honeypot + rate limit Upstash), gửi email qua Resend.
 - [ ] Dashboard thống kê đơn giản trong `/admin` (lượt xem theo mục).
-- [ ] Workflow `keep-alive.yml` (cron vài ngày/lần) giữ Supabase không bị tạm dừng.
+- [x] Workflow `keep-alive.yml` (cron vài ngày/lần) giữ Supabase không bị tạm dừng.
 - [ ] Test: unit cho validation, E2E cho form liên hệ.
 
 **Hoàn thành khi:** sửa nội dung trong `/admin` → trang công khai tự cập nhật, không cần sửa code.

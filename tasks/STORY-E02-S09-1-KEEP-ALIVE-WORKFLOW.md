@@ -1,6 +1,6 @@
 # STORY-E02-S09-1: Workflow `keep-alive.yml` truy vấn Supabase định kỳ
 
-> Story gốc: [E02-S09 · Workflow giữ Supabase hoạt động](../docs/stories/E02/E02-S09-keep-alive.md) · Trạng thái: in-progress
+> Story gốc: [E02-S09 · Workflow giữ Supabase hoạt động](../docs/stories/E02/E02-S09-keep-alive.md) · Trạng thái: done
 
 ## 1. Mô tả (User Story)
 - **Là:** lập trình viên (Gon)
@@ -26,11 +26,11 @@
 ## 5. Kiểm thử & Định nghĩa hoàn thành
 - [x] Chạy lệnh curl của workflow ở máy với anon key thật → 200, 1 dòng; với khóa sai → lỗi (không in khóa)
 - [x] `actionlint` (nếu có) hoặc kiểm YAML hợp lệ; `pnpm format:check` pass
-- [ ] Sau khi lên `main`: chạy `workflow_dispatch` một lần → xanh (ghi kết quả vào task)
+- [x] Sau khi lên `main`: chạy `workflow_dispatch` một lần → xanh (ghi kết quả vào task)
 - [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
-- [ ] Cập nhật trạng thái trong `tasks/INDEX.md`; story E02-S09 ✅ trong epic
+- [x] Cập nhật trạng thái trong `tasks/INDEX.md`; story E02-S09 ✅ trong epic
 
 ## 6. Kết quả (26/12/2026)
 - Chạy script của workflow ở máy: khóa đúng → xanh; khóa sai → 401, job đỏ, không in khóa; thiếu secret → đỏ với "missing secret". YAML hợp lệ.
 - Review: không có phát hiện. Bỏ `--retry-all-errors` để không thử lại 401.
-- Còn lại: sau khi lên `main`, chạy `workflow_dispatch` một lần rồi đánh dấu ✅.
+- 28/12/2026: `workflow_dispatch` #1 trên `main` xanh (17 s), secret đã đặt.

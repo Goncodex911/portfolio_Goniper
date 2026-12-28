@@ -22,6 +22,15 @@ describe("isAuthorized", () => {
     expect(isAuthorized("Bearer ", "")).toBe(false);
   });
 
+  it("ignores whitespace and newlines around either secret", () => {
+    expect(isAuthorized(`Bearer ${secret}`, `${secret}\r\n`)).toBe(true);
+    expect(isAuthorized(`Bearer  ${secret} `, ` ${secret}`)).toBe(true);
+  });
+
+  it("does not let whitespace pad a short secret past the length check", () => {
+    expect(isAuthorized("Bearer abc", `abc${" ".repeat(40)}`)).toBe(false);
+  });
+
   it("rejects a server secret shorter than 32 characters, even when it matches", () => {
     expect(isAuthorized("Bearer abc123", "abc123")).toBe(false);
   });

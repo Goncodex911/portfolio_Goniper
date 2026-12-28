@@ -41,6 +41,7 @@ Kế hoạch chi tiết và tiến độ: xem `PLAN.md` (đánh dấu `[x]` khi 
 - `pnpm db:types` — sinh `packages/shared/src/db/database.types.ts` từ DB local (chạy sau mỗi migration rồi commit file này); `toRows` gắn kiểu theo nó nên đổi tên cột sẽ làm typecheck lỗi
 - `pnpm --filter web dev` — chỉ chạy web (http://localhost:3000)
 - Dữ liệu CV ở web luôn lấy qua `getCv()` (`apps/web/lib/cv.ts`, cache tag `cv`): đọc Supabase bằng `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; thiếu env/DB lỗi/dữ liệu sai schema → dùng `cvData` (CI build bằng seed). Không import `cvData` trực tiếp trong trang/component
+- Làm mới dữ liệu CV trên trang tĩnh: `curl -X POST <site>/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"` → `revalidateTag("cv", "max")`; lượt xem kế tiếp nhận bản cũ và kích hoạt làm mới, lượt sau đó có dữ liệu mới. `REVALIDATE_SECRET` (≥ 32 ký tự ngẫu nhiên) chỉ đặt trên Vercel; thiếu hoặc ngắn hơn → luôn 401
 - Thêm component shadcn: `cd apps/web && pnpm dlx shadcn@latest add <ten>` (MCP `shadcn` trong `.mcp.json` trỏ vào `apps/web`)
 - Next.js 16 có thay đổi lớn: đọc `apps/web/AGENTS.md` và docs trong `apps/web/node_modules/next/dist/docs/` trước khi viết code Next.
 

@@ -1,6 +1,6 @@
 # STORY-E02-S03-2: Endpoint `/api/revalidate` bảo vệ bằng secret
 
-> Story gốc: [E02-S03 · Lớp truy cập dữ liệu + ISR](../docs/stories/E02/E02-S03-data-layer-isr.md) · Trạng thái: todo
+> Story gốc: [E02-S03 · Lớp truy cập dữ liệu + ISR](../docs/stories/E02/E02-S03-data-layer-isr.md) · Trạng thái: in-progress
 
 ## 1. Mô tả (User Story)
 - **Là:** chủ portfolio
@@ -23,8 +23,14 @@
 - **Ngoài phạm vi:** CMS tự gọi revalidate (S05), rate limit (endpoint chỉ revalidate, không tốn tiền; secret là đủ)
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Test: đúng secret → 200; thiếu/sai/server không có secret → 401
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Test: đúng secret → 200; thiếu/sai/server không có secret → 401
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
 - [ ] AC4 kiểm trên production, kết quả ghi vào task
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
 - [ ] Cập nhật trạng thái trong `tasks/INDEX.md`; story E02-S03 ✅ trong epic
+
+## 6. Kết quả (28/12/2026)
+- `next start` local: POST không header → 401, sai secret → 401, đúng secret → 200 `{ revalidated: true }`, GET → 405.
+- Unit test `isAuthorized`: đúng secret; thiếu/sai/không có `Bearer`/rỗng; server không có secret; secret < 32 ký tự → từ chối.
+- Review: secret ngắn có thể bị dò vì endpoint không rate limit → coi secret < 32 ký tự như chưa đặt.
+- Còn lại: AC4 trên production sau khi merge và đặt `REVALIDATE_SECRET` trên Vercel.

@@ -2,7 +2,7 @@
 id: E02-S04
 epic: E02
 title: "Đăng nhập trang quản trị"
-status: todo # todo | in-progress | done
+status: in-progress # todo | in-progress | done
 priority: must
 estimate: S # S ≈ ≤ nửa ngày · M ≈ 1–2 ngày · L ≈ 3–5 ngày
 depends_on: [E02-S01]

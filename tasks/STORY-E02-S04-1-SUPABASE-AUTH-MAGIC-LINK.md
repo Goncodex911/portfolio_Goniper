@@ -1,6 +1,6 @@
 # STORY-E02-S04-1: Đăng nhập `/admin` bằng magic link Supabase, kiểm quyền admin
 
-> Story gốc: [E02-S04 · Đăng nhập trang quản trị](../docs/stories/E02/E02-S04-auth-admin.md) · Trạng thái: todo
+> Story gốc: [E02-S04 · Đăng nhập trang quản trị](../docs/stories/E02/E02-S04-auth-admin.md) · Trạng thái: in-progress
 
 ## 1. Mô tả (User Story)
 - **Là:** chủ portfolio (Gon)
@@ -29,9 +29,15 @@
 - **Ngoài phạm vi:** proxy chặn `/admin/*` + e2e (S04-2), CRUD (S05), GitHub OAuth
 
 ## 5. Kiểm thử & Định nghĩa hoàn thành
-- [ ] Unit test `isAdmin`: đúng role + đúng email → true; sai email / role nằm ở `user_metadata` / thiếu `ADMIN_EMAIL` → false
-- [ ] Unit test validate email của Server Action
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
+- [x] Unit test `isAdmin`: đúng role + đúng email → true; sai email / role nằm ở `user_metadata` / thiếu `ADMIN_EMAIL` → false
+- [x] Unit test validate email của Server Action
+- [x] `pnpm lint && pnpm typecheck && pnpm test && pnpm build` pass
 - [ ] Thử thật trên local: nhận mail, đăng nhập, đăng xuất (người dùng bấm link)
-- [ ] Đã review bằng `ponytail-review`, xử lý các phát hiện
+- [x] Đã review bằng `ponytail-review`, xử lý các phát hiện
 - [ ] Cập nhật trạng thái trong `tasks/INDEX.md`
+
+## 6. Kết quả (02/01/2027)
+- Unit test `isAdmin` + `loginEmail`; `pnpm lint/typecheck/test/build` pass; `pnpm test:e2e` 10/10.
+- `next start` không env: `/admin` → chuyển `/admin/login`; `/auth/callback?code=x` → `/admin/login?error=1`.
+- Review: (1) form có thể bị spam làm hết quota email Supabase → ghi `shortcut:`, thêm CAPTCHA Turnstile hoặc rate limit E02-S07 sau; (2) thiếu env làm `/admin` 500 → `createClient()` trả `null`, không bọc try/catch quanh `cookies()`.
+- Còn lại: người dùng cấu hình Supabase (tắt sign up, tạo user + `app_metadata.role`, Redirect URLs) + `ADMIN_EMAIL` trên Vercel, rồi thử đăng nhập thật.

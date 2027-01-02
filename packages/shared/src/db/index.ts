@@ -1,5 +1,6 @@
 import type { Cv } from "../schema";
 import type { Database } from "./database.types";
+export type { Database };
 
 /** Content tables of supabase/migrations, in the order they are seeded. */
 export const contentTables = [

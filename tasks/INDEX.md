@@ -30,5 +30,5 @@ Trạng thái: ⬜ todo · 🟨 in-progress · ✅ done
 | ✅ | [STORY-E02-S03-1 · Data layer `getCv()` đọc DB, fallback seed](STORY-E02-S03-1-DATA-LAYER-FALLBACK.md) | [E02-S03](../docs/stories/E02/E02-S03-data-layer-isr.md) |
 | ✅ | [STORY-E02-S03-2 · Endpoint `/api/revalidate` bảo vệ bằng secret](STORY-E02-S03-2-REVALIDATE-ENDPOINT.md) | [E02-S03](../docs/stories/E02/E02-S03-data-layer-isr.md) |
 | ✅ | [STORY-E02-S09-1 · Workflow `keep-alive.yml` truy vấn Supabase định kỳ](STORY-E02-S09-1-KEEP-ALIVE-WORKFLOW.md) | [E02-S09](../docs/stories/E02/E02-S09-keep-alive.md) |
-| ⬜ | [STORY-E02-S04-1 · Đăng nhập `/admin` bằng magic link Supabase, kiểm quyền admin](STORY-E02-S04-1-SUPABASE-AUTH-MAGIC-LINK.md) | [E02-S04](../docs/stories/E02/E02-S04-auth-admin.md) |
+| 🟨 | [STORY-E02-S04-1 · Đăng nhập `/admin` bằng magic link Supabase, kiểm quyền admin](STORY-E02-S04-1-SUPABASE-AUTH-MAGIC-LINK.md) | [E02-S04](../docs/stories/E02/E02-S04-auth-admin.md) |
 | ⬜ | [STORY-E02-S04-2 · Proxy chặn toàn bộ `/admin`, có e2e](STORY-E02-S04-2-PROXY-GUARD-ADMIN.md) | [E02-S04](../docs/stories/E02/E02-S04-auth-admin.md) |
